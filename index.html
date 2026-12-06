@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doughty's Bucks Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Source+Sans+3:wght@400;600;700&family=Oswald:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby diary with a matchday buzz: proud, local, a bit of terrace humour
+   IDEA a non-league matchday programme and the ground's scoreboard, high in the Peak District
+   PICTURE the latest score on a floodlit scoreboard above layered Peak hills at night
+   COLOUR royal Bucks blue dominant, white, deep night blue; goal red as the sharp accent; pitch green for ratings
+   TYPE Big Shoulders Display (stadium signage) + Source Sans 3
+   LAYOUT laptop: scoreboard over a full-bleed hill scene, then report columns; phone: stacked scoreboard, report, stats */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1530);--ink:light-dark(#0c1b3a,#eef2fb);--mut:light-dark(#4a5876,#a9b6d4);--blue:#1747b8;--blue2:light-dark(#e8eefb,#13224a);--line:light-dark(#d6deef,#233561);--red:#e5392b;--grn:#1f9a4c;--card:light-dark(#ffffff,#101d40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Big Shoulders Display",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);text-wrap:balance}
+h3{font-size:26px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#0b1530;color:#fff;border-bottom:3px solid var(--blue)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand b{color:#7fa6ff}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:#d9e3ff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:#1d2f63;color:#fff;outline:none}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Doughty's <b>Bucks</b> Diary</a>
+  <nav class="nav" aria-label="Sections"><a href="#preview">Preview</a><a href="#gaffer">Gaffer</a><a href="#reports">Reports</a><a href="#stats">Stats</a><a href="#fixtures">Fixtures</a><a href="#tactics">Tactics</a><a href="#squad">Squad</a><a href="#signings">Signings</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;background:linear-gradient(#071027,#12245a 70%,#1a3473);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(150px,18vw,230px)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:900;text-wrap:balance}
+.hero p{color:#cdd8f5;max-width:34em;margin:14px 0 0}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:4px;margin-bottom:14px}
+.board{background:#05091a;border:3px solid #2a3f7d;border-radius:10px;padding:16px 18px 14px;box-shadow:0 0 0 6px #0d1a40,0 18px 40px #0008}
+.board .comp{display:flex;justify-content:space-between;color:#8fa6e0;font-size:14px;font-weight:600;gap:10px;flex-wrap:wrap}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:10px 0 8px}
+.score .t{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);line-height:1}
+.score .t:last-child{text-align:right}
+.score .n{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(52px,8vw,84px);color:#ffd84a;line-height:.9;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 18px #ffb80055}
+.board .pom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #1e2c58;padding-top:10px;font-size:15px;color:#cdd8f5;flex-wrap:wrap}
+.board .pom b{color:#fff}
+.rt{display:inline-block;min-width:2.8em;text-align:center;font-weight:700;border-radius:20px;padding:1px 8px;font-size:14px;background:#5a667f;color:#fff;font-variant-numeric:tabular-nums}
+.rt.g{background:var(--grn)}.rt.l{background:#6aa83a}.rt.p{background:#7d8aa6}
+.hills{position:absolute;left:0;right:0;bottom:0;height:clamp(170px,22vw,280px);z-index:1}
+.hills svg{width:100%;height:100%;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:150px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker" id="hk">Latest result</span>
+      <h1 id="hh"></h1>
+      <p id="hp"></p>
+    </div>
+    <div class="board" aria-label="Latest score">
+      <div class="comp"><span id="bc"></span><span id="bd"></span></div>
+      <div class="score"><span class="t" id="bh"></span><span class="n" id="bs"></span><span class="t" id="ba"></span></div>
+      <div class="pom"><span>Player of the match: <b id="bp"></b></span><span id="bv"></span></div>
+    </div>
+  </div>
+  <div class="hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4488"/><stop offset="1" stop-color="#1b2f66"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3572"/><stop offset="1" stop-color="#14254f"/></linearGradient>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae5a"/><stop offset="1" stop-color="#1c7a3d"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+        <g id="fl"><rect x="-3" y="0" width="6" height="130" fill="#0a132e"/><rect x="-16" y="-10" width="32" height="14" rx="2" fill="#0a132e"/><g fill="#fffbe2"><rect x="-13" y="-8" width="6" height="5"/><rect x="-3" y="-8" width="6" height="5"/><rect x="7" y="-8" width="6" height="5"/></g><circle cx="0" cy="-3" r="70" fill="url(#glow)" opacity=".55"/></g>
+      </defs>
+      <path d="M0 150 C160 70 300 110 420 80 S700 40 860 95 1120 60 1280 90 1440 70 1440 70 V280 H0Z" fill="url(#h1)"/>
+      <path d="M0 190 C140 150 260 175 380 150 S640 120 760 160 1000 140 1140 165 1340 140 1440 155 V280 H0Z" fill="url(#h2)"/>
+      <path d="M180 188 L188 176 L196 188 M1190 178 L1199 164 L1208 178" stroke="#0e1d45" stroke-width="3" fill="none"/>
+      <use href="#fl" x="300" y="95"/><use href="#fl" x="1140" y="95"/><use href="#fl" x="560" y="120"/><use href="#fl" x="880" y="120"/>
+      <path d="M260 214 H1180 L1150 196 H290Z" fill="#0d1a3f"/>
+      <rect x="290" y="196" width="860" height="6" fill="#203a7a"/>
+      <path d="M0 230 Q720 205 1440 230 V280 H0Z" fill="url(#grass)"/>
+      <path d="M0 252 Q720 232 1440 252" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+      <ellipse cx="720" cy="246" rx="70" ry="9" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--blue);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 24px;padding:18px max(5vw,16px)}
+.strip div{display:flex;flex-direction:column}
+.strip b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.strip span{font-size:14px;color:#dbe5ff}
+</style>
+<section class="strip" aria-label="Season so far"><div class="wrap" id="strip"></div></section>
+
+<style>
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.feat .meta{color:var(--mut);font-size:15px;font-weight:600;margin-bottom:6px}
+.feat .lede{font-size:19px;font-weight:600}
+.feat p{max-width:66ch}
+.feat h3{margin:26px 0 6px}
+.watch{display:grid;gap:12px}
+.pw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--blue2);border-radius:10px;padding:14px 16px}
+.pw .ag{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px}
+.pw b{font-size:17px}
+.pw span{font-size:15px;color:var(--mut)}
+.feat aside h3{margin-top:0}
+.pred{columns:2;column-gap:20px;margin:8px 0 0;padding-left:2.2em;font-size:15px}
+.pred li{padding:2px 0;break-inside:avoid}
+.pred li.us{font-weight:700;color:var(--blue)}
+.pred li.pz::marker{color:var(--grn);font-weight:700}.pred li.rz::marker{color:var(--red);font-weight:700}
+@media(max-width:820px){.feat .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="preview"><div class="wrap">
+  <article>
+    <div class="meta">Pre-season review · July 2026</div>
+    <h2>New gaffer, new spine, same hill to climb</h2>
+    <p class="lede">Mathew Doughty took the Silverlands hot seat on 13 July with a squad in the middle of a rebuild, a £50K budget and a month until the Enterprise North season starts.</p>
+    <p>Last season ended in the play-offs, with a semi-final defeat at South Shields. Most of the goals from that run have gone. Luke Brennan has left for Scunthorpe and Tai Sodje for Walsall, while Max Bardell, Paul Cooper and five others have moved on too. In their place came a summer intake of free signings: George Cooper from Mansfield, Kian Scales from Scunthorpe, Finn Cousin-Dawson from Yeovil and Luke Daley from Huddersfield among them.</p>
+    <p>The new manager's own business started with trials. Amari Miller scored on his only appearance but wanted more than the £1K a week on offer, and Sincere Hall's trial ended without a deal. Lennon Peake arrived on loan from Ebbsfleet instead, and set up a goal on his debut.</p>
+    <p>On the pitch, the shape is settled: Wing Play, a 4-2-4 with the ball and a 4-4-1-1 without it. A first-half mauling at Wingate & Finchley showed what happens with only one holding midfielder. With two, Buxton came from behind to draw there, put five past Belper, kept another clean sheet at Ilkeston, and were seconds from beating Enfield Town in the final friendly.</p>
+    <h3>What would count as a good season?</h3>
+    <p>The media tip Buxton for ninth, nowhere near the title favourites South Shields, Morecambe and Hednesford, and well clear of the relegation picks. A play-off push would beat that, with a young side that improves as the season goes on. The academy has already produced three 16-year-olds who look ready for first-team minutes, and the manager's plan is to buy young, develop them and sell on when the price is right.</p>
+  </article>
+  <aside>
+    <h3>Players to watch</h3>
+    <div class="watch">
+      <div class="pw"><span class="ag">16</span><b>Harry Laing-Webster</b><span>Right winger. Player of the match at Belper with two assists, the best display of the summer.</span></div>
+      <div class="pw"><span class="ag">16</span><b>Leon Lee</b><span>Striker. The sharpest finisher in the squad, and already off the mark.</span></div>
+      <div class="pw"><span class="ag">16</span><b>Lewis Jake</b><span>Plays wide or behind the striker. A goal, an assist and three big chances made at Belper.</span></div>
+      <div class="pw"><span class="ag">22</span><b>Sisa Tuntulwana</b><span>Target man and top scorer so far, with a goal in each friendly.</span></div>
+    </div>
+    <h3 style="margin-top:26px">Where the media think we'll finish</h3>
+    <ol class="pred" id="pred"></ol>
+    <p class="note">Pre-season media predictions for the Enterprise National League North.</p>
+  </aside>
+</div></section>
+
+<style>
+.gaf{background:var(--blue);color:#fff}
+.gaf .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px)}
+.gaf h2{color:#fff}
+.gaf .intro{color:#dbe5ff;margin-top:12px}
+.qa{display:grid;gap:22px}
+.qa div{border-left:4px solid #ffd84a;padding-left:16px}
+.qa h3{font-family:"Source Sans 3",sans-serif;font-size:17px;font-weight:700;color:#ffd84a;letter-spacing:0;margin-bottom:4px}
+.qa p{margin:0;font-size:18px;max-width:62ch}
+@media(max-width:820px){.gaf .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band gaf" id="gaffer"><div class="wrap">
+  <div><h2>Gaffer's corner</h2><p class="intro">Mathew Doughty on his home-town club, the lesson of Wingate, and what success looks like. Interview, July 2026.</p></div>
+  <div class="qa">
+    <div><h3>Why Buxton, and what's the long-term dream?</h3><p>"Buxton is my home town and I want to put them on the map. The aim is to get them into Division Two, and then start dreaming about a new stadium. A move out towards the A6 has potential, but we need results first and to build."</p></div>
+    <div><h3>You were 2-0 down inside 23 minutes at Wingate & Finchley. What did you learn?</h3><p>"That we need a solid midfield. I'm cautious, because I promised attacking football, so shoring things up while chasing goals was tricky. But we found the right balance, and that extra man in midfield got us back into the game."</p></div>
+    <div><h3>Harry Laing-Webster has had a summer to remember. How do you keep a 16-year-old grounded?</h3><p>"Harry has impressed so far in pre-season, but let's see if he can cope with the real thing. We'll soon find out."</p></div>
+    <div><h3>What would make this season a success?</h3><p>"Competing at the top, developing players, and making money for the long-term goals if possible. But that's in the chairman's hands."</p></div>
+  </div>
+</div></section>
+
+<style>
+.reports .wrap>p{color:var(--mut);max-width:60ch;margin:10px 0 24px}
+.clip{--paper:#f3f0e8;--pink:#111;--rule:#1b1b1b;--soft:#5d5a52;position:relative;background:var(--paper);color:#151515;margin:0 0 44px;padding:clamp(18px,3vw,34px) clamp(16px,3vw,38px) clamp(30px,4vw,46px);box-shadow:0 1px 0 #0000001a,0 14px 30px #0b153030;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,93% calc(100% - 7px),88% 100%,82% calc(100% - 9px),76% 100%,70% calc(100% - 6px),63% 100%,57% calc(100% - 9px),50% 100%,44% calc(100% - 7px),37% 100%,31% calc(100% - 9px),24% 100%,18% calc(100% - 6px),11% 100%,5% calc(100% - 8px),0 100%)}
+.clip:nth-child(odd){transform:rotate(-.35deg)}.clip:nth-child(even){transform:rotate(.3deg)}
+.clip .mast{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 13px "Oswald",Impact,sans-serif;border-bottom:3px double var(--rule);padding-bottom:6px;margin-bottom:14px}
+.clip .mast span:first-child{font-size:15px}
+.clip .kick{font:600 14px "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:6px}
+.clip h3{font:700 clamp(30px,4.2vw,48px)/1.02 "Oswald",Impact,sans-serif;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:#111}
+.sl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font:700 22px "Oswald",Impact,sans-serif;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin-bottom:10px}
+.sl b{background:#111;color:#f3f0e8;padding:0 8px;font-variant-numeric:tabular-nums}
+.sl .ht{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);margin-left:auto}
+.by{font:italic 15px "Source Serif 4",Georgia,serif;color:var(--soft);margin-bottom:12px}
+.cg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,34px)}
+.cols{align-self:start;columns:2 16em;column-gap:26px;column-rule:1px solid #cfc9bb;font:17px/1.55 "Source Serif 4",Georgia,serif}
+.cols p{margin:0 0 12px;text-align:justify;hyphens:auto}
+.cols p:first-child::first-letter{float:left;font:700 3.4em/.82 "Oswald",Impact,sans-serif;margin:.06em .08em 0 0;color:var(--blue)}
+.box{border:2px solid var(--rule);padding:12px 14px;background:#fbf9f4;align-self:start}
+.box h4{font:700 16px "Oswald",Impact,sans-serif;margin:0 0 6px;border-bottom:2px solid var(--rule);padding-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.box h4+*{margin-top:6px}
+.box section+section{margin-top:16px}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.goals li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:baseline;font-size:15px}
+.goals .m{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+.goals .o{color:var(--soft)}
+.sb{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.2em;gap:2px 8px;align-items:center;font-size:14px;margin:6px 0}
+.sb .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb .v:last-child{text-align:right}
+.sb .lab{font-size:13px;color:var(--soft);text-align:center}
+.sb .bar{grid-column:2;display:flex;height:6px;background:#ddd7c9}
+.sb .bar i{display:block;background:#9d978a}.sb .bar i.us{background:var(--blue)}
+.mkt{width:100%;border-collapse:collapse;font-size:14px}
+.mkt td{padding:3px 0;border-bottom:1px dotted #a9a395}
+.mkt td.n{text-align:right;width:2.2em;font-weight:700;font-variant-numeric:tabular-nums}
+.mkt td.n.f{color:var(--blue)}
+.mkt td.v{color:var(--soft);font-size:13px;padding-left:6px;white-space:nowrap}
+.mkt tr.pom td:first-child{font-weight:700}
+.mkt td small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.mkt tr.grp td{font:700 13px "Oswald",Impact,sans-serif;padding-top:10px;border-bottom:1px solid #1b1b1b}
+.mkt tr.un td{font-size:13px;color:var(--soft);border:0;padding-top:8px}
+.clip.brief{max-width:860px}.clip.brief h3{font-size:clamp(26px,3.2vw,38px)}
+.kh{font:600 12px "Source Sans 3",sans-serif;display:flex;gap:10px}.kh .f{color:var(--blue)}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.clip{transform:none!important}.cols{columns:1}.mkt td.v{display:none}}
+</style>
+<section class="band reports" id="reports"><div class="wrap">
+  <h2>Match reports</h2>
+  <p>Written from the match screens after each game. Newest first.</p>
+  <div id="reps"></div>
+</div></section>
+
+<style>
+.stats{background:var(--blue2)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:20px}
+.lead h3{font-size:24px;margin-bottom:10px}
+.lr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.lr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.lr .bar i{display:block;height:100%;background:var(--blue)}
+.lr .bar i.r{background:var(--red)}.lr .bar i.g{background:var(--grn)}
+.lr .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+@media(max-width:820px){.cols3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stats" id="stats"><div class="wrap">
+  <h2>Who's doing the business</h2>
+  <div class="cols3">
+    <div class="lead"><h3>Goals</h3><div id="lg"></div></div>
+    <div class="lead"><h3>Assists</h3><div id="la"></div></div>
+    <div class="lead"><h3>Average rating</h3><div id="lrt"></div></div>
+  </div>
+  <p class="note">Pre-season friendlies only. Trialists who have since left (Amari Miller, Sincere Hall) are shown in grey.</p>
+</div></section>
+
+<style>
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+.fl{list-style:none;padding:0;margin:0}
+.fl li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fl .d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:22px;line-height:1;white-space:nowrap}
+.fl .d small{display:block;font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:600;color:var(--mut)}
+.fl .c{font-weight:600}
+.fl .c small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;background:var(--blue2)}
+.tag.lg{background:var(--blue);color:#fff}
+.tag.w{background:var(--grn);color:#fff}.tag.dr{background:#c99a12;color:#fff}.tag.ls{background:var(--red);color:#fff}
+@media(max-width:820px){.fx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fixtures"><div class="wrap">
+  <h2>Fixtures and results</h2>
+  <div class="fx">
+    <div><h3>Pre-season</h3><ul class="fl" id="fpre"></ul></div>
+    <div><h3>Enterprise National League North</h3><ul class="fl" id="flg"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.tac{background:#0b1530;color:#eef2fb}
+.tac .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.tac p{color:#bfcbe8}
+.tac h2{color:#fff}
+.shape{margin:18px 0 10px;font-size:15px}.shape b{color:#fff}.arr{position:absolute;inset:0;width:100%;height:100%}
+.tg button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #2f4a8f;background:transparent;color:#dbe5ff;cursor:pointer}
+.tg button[aria-pressed=true]{background:#1747b8;border-color:#1747b8;color:#fff}
+.tg button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.tl li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1e2c58;padding:5px 0}
+.tl b{color:#ffd84a;font-weight:700;white-space:nowrap}
+.pitch{position:relative;width:100%;max-width:440px;height:0;padding-top:min(147%,646px);margin:0 auto;border-radius:10px;background:repeating-linear-gradient(#1f8a45 0 10%,#22964b 10% 20%);border:3px solid #e9f5ec55;overflow:hidden}
+.pitch::before{content:"";position:absolute;left:18%;right:18%;top:0;height:16%;border:2px solid #ffffff70;border-top:0}
+.pitch::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:16%;border:2px solid #ffffff70;border-bottom:0}
+.pitch .half{position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffff70}
+.pitch .circ{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;border:2px solid #ffffff70;border-radius:50%;transform:translate(-50%,-50%)}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;transition:left .5s ease,top .5s ease;width:7.5em}
+.pl i{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #1747b8;display:grid;place-items:center;font:800 12px "Source Sans 3",sans-serif;color:#1747b8;font-style:normal}
+.pl.gk i{background:#ffd84a;border-color:#0b1530;color:#0b1530}
+.pl span{background:#0b1530dd;color:#fff;font-size:13px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap}
+@media(max-width:820px){.tac .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tac" id="tactics"><div class="wrap">
+  <div>
+    <h2>How the Bucks line up</h2>
+    <p>Wing Play, balanced mentality. With the ball it's a 4-2-4: the wingers push on and the crosses go in for Tuntulwana. Without it, the wingers drop back and Jake slots in behind Tuntulwana, so it becomes a 4-4-1-1. Kian Scales moved from box-to-box to a holding role at half-time in the first friendly, and the midfield has been solid since.</p>
+    <p class="shape"><b>Latest starting XI</b>, Ilkeston away. Arrows show where the wingers and Jake drop to when Buxton lose the ball.</p>
+    <ul class="tl" id="roles"></ul>
+  </div>
+  <div class="pitch" id="pitch"><div class="half"></div><div class="circ"></div></div>
+</div></section>
+
+<style>
+.sq{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.sq th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+.sq td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.sq td.n,.sq th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sq .grp td{background:var(--blue2);font-weight:700;font-size:14px}
+.badge{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--grn);color:#fff;margin-left:6px;white-space:nowrap}
+.badge.ln{background:#7a5ad8}
+@media(max-width:600px){.sq{font-size:13px}.sq th,.sq td{padding:6px 4px}.sq .hide{display:none}}
+</style>
+<section class="band" id="squad"><div class="wrap">
+  <h2>The squad</h2>
+  <div class="scroll"><table class="sq"><thead><tr><th>Player</th><th>Pos</th><th class="n">Age</th><th class="n">Apps</th><th class="n">Gls</th><th class="n">Ast</th><th class="n">Avg</th><th class="hide">Note</th></tr></thead><tbody id="sqb"></tbody></table></div>
+</div></section>
+
+<style>
+.sig{background:var(--blue2)}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:18px}
+.sg h3{font-size:24px;margin-bottom:8px}
+.tr{list-style:none;padding:0;margin:0}
+.tr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tr small{display:block;color:var(--mut);font-size:13px}
+.tr .f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:6px}
+.budget div{background:var(--card);border-radius:8px;padding:12px 14px;border:1px solid var(--line)}
+.budget b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:32px;line-height:1.05}
+.budget span{font-size:14px;color:var(--mut)}
+.arr2{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}.arr2 h3{font-size:22px;margin-bottom:6px}.arr2 p{margin:0;font-size:16px}
+@media(max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sig" id="signings"><div class="wrap">
+  <h2>Comings and goings</h2>
+  <div class="sg">
+    <div><h3>Budget</h3><div class="budget"><div><b>£9.0K</b><span>Transfer budget left after Barrett</span></div><div><b>£1,330</b><span>Added to the weekly wage bill on 26 July</span></div></div>
+      <div class="arr2"><h3>New arrival: Mason Barrett</h3><p>A 26-year-old, 190cm centre-back from National League side Wealdstone, signed for £11,250 as he entered the last year of his contract there. He came through West Ham's academy and spent two years at Watford without a first-team game before making 61 league appearances for Wealdstone, with a loan spell at Farnborough last season. Strong in the air, a committed tackler and a defender who clears his lines rather than plays out from the back. On £550 a week until June 2027.</p></div>
+<div class="arr2"><h3>Behind the scenes</h3><p>Two new faces in the backroom on the same morning. Jay Mitchinson, 34, joins as the club's scout on £360 a week and already has three assignments on the go, the first time Buxton have had dedicated eyes on the market this summer. Stephanie Makin, 35, arrives as head physio on £420 a week, a timely signing with George Cooper nursing a knock from Ilkeston.</p></div>
+      <p class="note">Amari Miller (a goal on his only appearance, at Wingate & Finchley) wanted more than the £1K a week on offer, so Lennon Peake came in on loan from Ebbsfleet instead. Sincere Hall's trial also ended.</p></div>
+    <div><h3>In</h3><ul class="tr" id="tin"></ul></div>
+    <div><h3>Out</h3><ul class="tr" id="tout"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:#0b1530;color:#bfcbe8;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:#fff}
+</style>
+<footer class="band foot"><div class="wrap">
+  <p><b>Doughty's Bucks Diary</b>: a Football Manager 27 career save, managing Buxton from the Enterprise National League North. Match reports written by Claude from Mathew's in-game screens.</p>
+  <p>A game diary for fun. Not affiliated with Buxton FC, the National League or Sports Interactive.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DAYF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dt=a=>new Date(a[0],a[1]-1,a[2]);
+const fmt=a=>{const d=dt(a);return DAYS[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]};
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+const rc=r=>r>=7.5?"g":r>=7?"l":"p";
+const hsh=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%100};
+const mark=(r,k,w)=>{const p=k<w[0]?Math.ceil(r):k<w[0]+w[1]?Math.round(r):Math.floor(r);return Math.max(1,Math.min(10,p))};
+/* fans lean generous, press lean harsh, but either can go the other way */
+const fan=(r,n="",d="")=>mark(r,hsh("f"+n+d),[45,35]),prs=(r,n="",d="")=>mark(r,hsh("p"+n+d),[20,35]);
+const verdict=r=>r>=8.5?"Unplayable":r>=7.5?"Excellent":r>=7?"Solid":r>=6.6?"Steady":r>=6?"Quiet day":"Off the pace";
+
+/* Matches: newest last. Add a new object after each game. */
+const M=[
+ {date:[2026,7,18],comp:"Friendly",home:"Wingate & Finchley",away:"Buxton",hg:2,ag:2,venue:"The Maurice Rebak Stadium",ht:"2-1",
+  head:"Second-half fightback earns a draw on Doughty's debut",
+  body:["It took Wingate & Finchley less than two minutes to spoil the new manager's first afternoon. Akinola finished off a Kashket move, and when Kashket added a second on 23 minutes, the Bucks looked like a side still learning each other's names.",
+   "The visitors' midfield pair were being outnumbered by Watt, Lowe and Akinola. Sisa Tuntulwana dragged Buxton back into it on 38 minutes from Connor Kirby's pass, and half-time brought the change that turned the game: Kian Scales dropped into a holding role beside Kirby, Josh Shaw came on at left-back and 16-year-old Lewis Jake went out wide.",
+   "From then on it was one-way traffic. Trialist Amari Miller levelled seven minutes after the restart from Sammy Robinson's cross, and the Bucks finished with more shots (16 to 12) and the better chances. Harry Laing-Webster lit up his half-hour off the bench and was the best player on the pitch."],
+  goals:[["2'","Akinola","Kashket",0],["23'","Kashket","Watt",0],["38'","Tuntulwana","Kirby",1],["52'","A. Miller","Robinson",1]],
+  st:[["Possession",50,50,"%"],["Shots",12,16],["On target",5,6],["Corners",4,4],["Clear-cut chances",1,2],["Crosses completed",17,21,"%"]],
+  pom:["H. Laing-Webster",7.9],
+  xi:["H. Evans","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","S. Hall","A. Miller","S. Tuntulwana","L. Lee"],
+  subs:[["HT","L. Daley","J. Shaw"],["HT","L. Lee","L. Jake"],["62'","S. Hall","H. Laing-Webster"],["90'","G. Cooper","W. Trueman"],["90'","K. Burton","F. Cousin-Dawson"],["90'","S. Tuntulwana","O. Devonport"]],
+  unused:["K. Johnson","G. Siqueira","L. Peake","M. Woltman","A. Mee","D. Mantle","L. Brockbank","J. Johnston","J. Pescatore"],
+  r:{"H. Laing-Webster":7.9,"C. Kirby":7.4,"A. Miller":7.4,"S. Tuntulwana":7.2,"S. Robinson":7.0,"J. Shaw":6.9,"G. Cooper":6.8,"W. Trueman":6.8,"H. Evans":6.7,"L. Lee":6.7,"F. Cousin-Dawson":6.7,"O. Devonport":6.7,"K. Burton":6.6,"K. Scales":6.6,"L. Daley":6.5,"L. Jake":6.4,"S. Hall":6.1}},
+ {date:[2026,7,21],comp:"Friendly",home:"Belper",away:"Buxton",hg:0,ag:5,venue:"Christchurch Meadow",ht:"0-2",
+  head:"Laing-Webster runs riot as the Bucks hit five at Belper",
+  body:["If the first friendly was about finding a shape, the second was about enjoying it. With the two holding midfielders now settled, Belper managed a single shot on target all night, and Buxton never looked back after Sisa Tuntulwana opened the scoring on 25 minutes from another Connor Kirby pass.",
+   "Harry Laing-Webster was the story. The 16-year-old put 14 crosses into the box, created five chances and set up Lewis Jake for the second in first-half stoppage time. George Cooper made it three a minute after the break from new loan signing Lennon Peake's delivery, and Kirby got the goal his passing deserved on 53 minutes, teed up by Jake.",
+   "Leon Lee, another 16-year-old, tapped in the fifth from Laing-Webster's cross with eight minutes left. Buxton had four clear-cut chances to Belper's none, and Laing-Webster was a runaway choice for player of the match. The only blot on his night was a late yellow card."],
+  goals:[["25'","Tuntulwana","Kirby",1],["45+1'","L. Jake","Laing-Webster",1],["46'","G. Cooper","Peake",1],["53'","C. Kirby","L. Jake",1],["82'","L. Lee","Laing-Webster",1]],
+  st:[["Possession",46,54,"%"],["Shots",6,15],["On target",1,5],["Corners",3,5],["Clear-cut chances",0,4],["Crosses completed",7,27,"%"]],
+  pom:["H. Laing-Webster",9.3],
+  xi:["H. Evans","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","S. Tuntulwana","L. Jake"],
+  subs:[["69'","G. Cooper","F. Cousin-Dawson"],["69'","K. Burton","J. Shaw"],["69'","C. Kirby","W. Trueman"],["69'","K. Scales","A. Mee"],["69'","S. Tuntulwana","L. Lee"],["69'","L. Jake","J. Johnston"]],
+  unused:["K. Johnson","G. Siqueira","M. Woltman","O. Devonport","D. Mantle","L. Brockbank","J. Pescatore"],
+  r:{"H. Laing-Webster":9.3,"S. Tuntulwana":8.2,"C. Kirby":7.9,"L. Jake":7.9,"G. Cooper":7.8,"H. Evans":7.6,"L. Lee":7.4,"L. Daley":7.2,"F. Cousin-Dawson":7.2,"S. Robinson":7.0,"L. Peake":7.0,"K. Burton":6.9,"J. Shaw":6.9,"K. Scales":6.7,"A. Mee":6.7,"W. Trueman":6.7,"J. Johnston":6.6}},
+ {date:[2026,7,25],comp:"Friendly",home:"Ilkeston",away:"Buxton",hg:0,ag:2,venue:"New Manor Ground",ht:"0-1",
+  head:"Kirby's free kick and Johnston's late strike win an untidy one at Ilkeston",
+  body:["Ilkeston had more of the ball and twice as many shots on a drizzly afternoon at the New Manor Ground, but Buxton took their chances. Connor Kirby curled a free kick into the top corner from the edge of the area after 11 minutes, four minutes after picking up a booking.",
+   "The wing play that took Belper apart never got going. Of almost 30 Buxton crosses, only one found a team-mate: Harry Laing-Webster went 0 from 6, Lennon Peake 0 from 8 and Sammy Robinson 0 from 5, and Sisa Tuntulwana won only three of his seven headers. The Bucks also had a goal ruled out for offside that looked onside from the dugout.",
+   "The defence held firm. Harry Evans saved all four efforts on target, Finn Cousin-Dawson won all seven of his aerial duels and Luke Daley made six interceptions. With legs tiring in the third game in eight days, a wave of second-half changes left several players out of position, but with a minute left Johnny Johnston pounced on a Jack Thompson error to drive in a low second. Kirby was named player of the match."],
+  goals:[["11'","C. Kirby","",1,"free kick"],["89'","J. Johnston","",1,"after a defensive error"]],
+  st:[["Possession",58,42,"%"],["Shots",14,7],["On target",4,3],["Clear-cut chances",0,1],["Corners",4,2],["Crosses completed",6,2,"%"]],
+  pom:["C. Kirby",7.5],
+  xi:["H. Evans","S. Robinson","G. Cooper","F. Cousin-Dawson","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","S. Tuntulwana","L. Jake"],
+  subs:[["HT","G. Cooper","K. Burton"],["72'","H. Laing-Webster","J. Johnston"],["72'","L. Peake","M. Woltman"],["72'","S. Tuntulwana","L. Lee"],["82'","S. Robinson","G. Siqueira"],["82'","C. Kirby","W. Trueman"],["82'","K. Scales","A. Mee"],["90'","L. Daley","L. Brockbank"],["90'","K. Burton","J. Shaw"]],
+  unused:["K. Johnson","O. Devonport","D. Mantle","J. Pescatore"],
+  r:{"C. Kirby":7.5,"F. Cousin-Dawson":7.5,"H. Evans":7.4,"J. Johnston":7.4,"L. Daley":7.1,"W. Trueman":6.9,"G. Cooper":6.8,"G. Siqueira":6.7,"L. Lee":6.7,"J. Shaw":6.7,"M. Woltman":6.7,"K. Burton":6.7,"A. Mee":6.7,"L. Brockbank":6.7,"L. Jake":6.6,"K. Scales":6.5,"H. Laing-Webster":6.4,"S. Tuntulwana":6.4,"L. Peake":6.3,"S. Robinson":6.2}},
+ {date:[2026,8,1],comp:"Friendly",home:"Buxton",away:"Enfield Town",hg:1,ag:1,venue:"The Tarmac Silverlands",ht:"1-0",
+  head:"Stoppage-time sucker punch spoils Doughty's Silverlands bow",
+  body:["Mathew Doughty's first game at the Tarmac Silverlands was seconds away from ending in a win. In front of 296 fans in the drizzle, Buxton had the better of the afternoon, with 57% of the ball, 12 shots to Enfield's 8 and the only clear-cut chance of the game, and led through Leon Lee's volley from inside the six-yard box, set up by Ashton Mee, on the stroke of half-time.",
+   "With the National League North opener against Hereford a week away, the manager rang the changes after the break to protect tired legs. Lee stayed on in search of a second goal to settle it, and the Bucks kept pressing, winning eight corners to Enfield's four.",
+   "It wasn't enough. Only a minute of stoppage time was signalled, but with the clock past it, a long ball over the top found Luke May-Parrott, who volleyed in from close range. Enfield's players admitted afterwards they had been fortunate to escape with a draw. Kieran Burton was the pick of the home defence, and Mee finished the game leading the line."],
+  goals:[["45+1'","L. Lee","Mee",1,"volley from six yards"],["90+3'","L. May-Parrott","Rydings",0]],
+  st:[["Possession",57,43,"%"],["Shots",12,8],["On target",5,3],["Clear-cut chances",1,0],["Corners",8,4],["Crosses completed",7,6,"%"]],
+  pom:["L. May-Parrott (Enfield)",7.8],
+  r:{"A. Mee":7.8,"K. Burton":7.4,"L. Lee":7.0,"L. Stretch":6.8,"C. Hold":6.7,"M. Barrett":6.6,"L. Brockbank":6.6,"F. Cousin-Dawson":6.6,"L. Jake":6.6,"J. Johnston":6.5,"G. Siqueira":6.3,"W. Trueman":6.3},
+  subnote:"Marks for the eleven who finished the game, plus Craig Hold. Full line-up and substitution times to follow."}
+];
+const PRED=["South Shields","Morecambe","Hednesford","Chester","Spennymoor","Scarborough Athletic","Brackley","Macclesfield","Buxton","Oxford City","Merthyr","Spalding","King's Lynn","Radcliffe","Southport","Darlington","Bedford","Harborough","Chorley","AFC Telford","Worksop","Marine","Hereford","Hebburn"];
+const NEWS=[{date:[2026,8,8],kick:"Match preview · Enterprise National League North",head:"Bucks open the season against tipped-to-struggle Hereford",
+  body:["The waiting is over. Buxton begin their Enterprise National League North campaign at the Tarmac Silverlands this afternoon against Hereford, a side the media have tipped for 23rd. The board and supporters both expect a win, and 46% of fans and pundits polled back the Bucks, against 28% for the visitors and 26% for a draw.",
+   "Mathew Doughty was bullish at his pre-match press conference: \"Our preparation is complete and I know the players will get a good result.\" His opposite number Aaron Downes, in charge of Hereford since February, was more guarded about facing a new manager: \"I don't really know what to expect, it's part of the charm of football isn't it?\"",
+   "Hereford usually line up with five at the back and wing-backs, and arrive short-handed. Lewis Hudson (knee ligaments) and Fin Holmes (hamstring) are injured, and Kyle Howkins is suspended. Buxton are without Tony Weston (torn thigh) and Josh Shaw (hernia), while Leon Lee and Ashton Mee have shaken off minor knocks but are still short of full fitness.",
+   "All eyes will be on Mason Barrett. The centre-back from Wealdstone, the club's record signing, is in line for his competitive debut, something both the chairman and the fans have said they want to see."],
+  squad:["Barrett","Brockbank","Burton","Cooper","Cousin-Dawson","Daley","Evans","Jake","Kirby","Laing-Webster","Lee","Mee","Peake","Scales","Siqueira","Stretch","Tuntulwana","Woltman"],
+  probable:[["Goal","Stretch"],["Defence","Siqueira, Barrett, Burton, Daley"],["Midfield","Kirby, Cousin-Dawson or Scales, Laing-Webster, Peake"],["Attack","Tuntulwana, with Jake, Mee or Lee in support"]],
+  facts:[["Kick-off","3pm, Sat 8 Aug"],["Venue","Tarmac Silverlands"],["Referee","Elliott Swallow"],["Media tip","Buxton 9th, Hereford 23rd"]]},
+{date:[2026,8,1],kick:"Transfer talk",head:"Portsmouth eye Bucks teenager Lee",
+  body:["Championship side Portsmouth have registered an active interest in Buxton's 16-year-old striker Leon Lee. Their scouts' view is that he has significant potential and could break into a first team sooner than expected.",
+   "It has been quite a summer for the academy graduate. Lee came off the bench to score against Belper, then struck again against Enfield Town on his first appearance at the Tarmac Silverlands, a close-range volley on the stroke of half-time.",
+   "No bid has been made, and Lee is under contract until 2028. With a manager who has spoken about developing young players and making money for the club's long-term plans, any approach is likely to be measured against what a season of regular football could do for his value."]}];
+const FIX=[
+ 
+ {date:[2026,8,8],opp:"Hereford",v:"H",comp:"NLN",t:"15:00"},{date:[2026,8,15],opp:"Southport",v:"A",comp:"NLN",t:"15:00"},{date:[2026,8,18],opp:"Bedford",v:"A",comp:"NLN",t:"19:45"},{date:[2026,8,22],opp:"Hebburn",v:"H",comp:"NLN",t:"15:00"},{date:[2026,8,28],opp:"Oxford City",v:"A",comp:"NLN",t:"19:45"},{date:[2026,8,31],opp:"Merthyr",v:"H",comp:"NLN",t:"19:45"},{date:[2026,9,5],opp:"Morecambe",v:"A",comp:"NLN",t:"15:00"},{date:[2026,9,8],opp:"Brackley",v:"H",comp:"NLN",t:"19:45"},{date:[2026,9,12],opp:"Chester",v:"H",comp:"NLN",t:"15:00"},{date:[2026,9,26],opp:"South Shields",v:"A",comp:"NLN",t:"15:00"},{date:[2026,10,10],opp:"King's Lynn",v:"A",comp:"NLN",t:"15:00"},{date:[2026,10,17],opp:"Worksop",v:"H",comp:"NLN",t:"15:00"}];
+const SQ=[["Goalkeepers",[["Logan Stretch","GK",19,""],["Harry Evans","GK",21,""],["Kian Johnson","GK",23,""]]],
+ ["Defenders",[["Sammy Robinson","D/WB (R)",24,"S. Robinson"],["Gui Siqueira","D/WB (R)",21,"G. Siqueira"],["George Cooper","D (C)",23,"G. Cooper"],["Kieran Burton","D (LC)",23,"K. Burton"],["Mason Barrett","D (C)",26,"","New signing"],["Finn Cousin-Dawson","D (RC), DM",24,"F. Cousin-Dawson"],["Luke Daley","D/WB (L)",23,"L. Daley"],["Josh Shaw","D/WB (L)",22,"J. Shaw"],["Liam Brockbank","D/WB (L)",25,"L. Brockbank"]]],
+ ["Midfielders",[["Connor Kirby","DM, M (C)",27,"C. Kirby","Captain material"],["Kian Scales","DM, M/AM (C)",24,"K. Scales"],["Will Trueman","DM, M (C)",23,"W. Trueman"],["Ashton Mee","DM, M/AM (C)",20,"A. Mee"],["Harry Laing-Webster","M/AM (R)",16,"H. Laing-Webster","Youth"],["Josh Pescatore","M/AM (R)",19,""],["Lennon Peake","AM (RL)",null,"L. Peake","Loan"],["Dylan Mantle","M/AM (L)",19,""]]],
+ ["Forwards",[["Sisa Tuntulwana","AM (RL), ST",22,"S. Tuntulwana"],["Lewis Jake","D (C), M (R), AM",16,"L. Jake","Youth"],["Leon Lee","ST (C)",16,"L. Lee","Youth"],["Tony Weston","AM (RC), ST",22,""],["Johnny Johnston","AM (RL), ST",22,"J. Johnston"],["Max Woltman","AM (RLC), ST",22,"M. Woltman"],["Owen Devonport","ST (C)",21,"O. Devonport"]]]];
+const TIN=[["Mason Barrett","Wealdstone · 26 Jul","£11.25K"],["Lennon Peake","Ebbsfleet · 17 Jul","Loan"],["Max Woltman","Southport · 29 Jun","Free"],["Finn Cousin-Dawson","Yeovil · 1 Jul","Free"],["Kian Scales","Scunthorpe · 1 Jul","Free"],["George Cooper","Mansfield · 1 Jul","Free"],["Luke Daley","Huddersfield · 1 Jul","Free"],["Tony Weston","Curzon · 13 Jul","£10K"],["Josh Shaw","Warrington · 13 Jul","Free"],["Liam Brockbank","AFC Fylde · 13 Jul","Free"],["Kian Johnson","Rossington Main · 13 Jul","Free"]];
+const TOUT=[["Tai Sodje","Walsall · 13 Jul","£20K"],["Luke Brennan","Scunthorpe · 16 Jun","£15K"],["Max Bardell","FC Halifax · 13 Jul","£10K"],["Joe Young","Morecambe · 8 Jun","Free"],["Kurt Willoughby","Ashton Utd · 22 Jun","Free"],["Ryan Viggars","Worksop · 13 Jul","Free"],["Paul Cooper","Macclesfield · 13 Jul","Free"],["Aaron O'Reilly","Alfreton · 13 Jul","Free"],["Noah Wadsworth","Guiseley · 13 Jul","Free"],["Deniche Hill","FC Halifax · 13 Jul","Free"]];
+
+/* hero */
+const L=M[M.length-1],usHome=L.home==="Buxton";
+const w=(usHome?L.hg>L.ag:L.ag>L.hg),d=L.hg===L.ag;
+document.getElementById("hk").textContent=(w?"Win":d?"Draw":"Defeat")+" · "+L.comp+" · "+fmt(L.date);
+document.getElementById("hh").textContent=L.head;
+document.getElementById("hp").textContent=L.body[0];
+document.getElementById("bc").textContent=L.comp+" · "+L.venue;
+document.getElementById("bd").textContent="HT "+L.ht;
+document.getElementById("bh").textContent=L.home;document.getElementById("ba").textContent=L.away;
+document.getElementById("bs").textContent=L.hg+"–"+L.ag;
+document.getElementById("bp").textContent=L.pom[0];
+document.getElementById("bv").textContent="Fans "+fan(L.pom[1],L.pom[0],L.date)+" · Press "+prs(L.pom[1],L.pom[0],L.date);
+
+/* season strip */
+let W=0,D=0,Ls=0,F=0,A=0;
+M.forEach(m=>{const us=m.home==="Buxton",f=us?m.hg:m.ag,a=us?m.ag:m.hg;F+=f;A+=a;f>a?W++:f===a?D++:Ls++});
+const nx=FIX.find(f=>dt(f.date)>dt(L.date));
+document.getElementById("strip").innerHTML=[[M.length,"Played"],[W+"-"+D+"-"+Ls,"Won, drawn, lost"],[F,"Scored"],[A,"Conceded"],[nx?esc(nx.opp)+" ("+nx.v+")":"–","Next: "+(nx?fmt(nx.date):"")]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+
+/* reports */
+const clipM=m=>{
+ const us=m.home==="Buxton";
+ const sb=m.st.map(s=>{const h=s[1],a=s[2],tot=(h+a)||1,u=s[3]||"",hp=h/tot*100;
+  return '<div class="sb"><span class="v">'+h+u+'</span><span class="lab">'+esc(s[0])+'</span><span class="v">'+a+u+'</span><span class="bar"><i class="'+(us?'us':'')+'" style="width:'+hp+'%"></i><i class="'+(us?'':'us')+'" style="width:'+(100-hp)+'%"></i></span></div>'}).join("");
+ const sur=n=>n.replace(/^\w\.\s/,"");
+ const row=(n,extra)=>{const v=m.r[n];return '<tr'+(n===m.pom[0]?' class="pom"':'')+'><td>'+esc(n)+(n===m.pom[0]?' ★':'')+(extra?'<small>'+extra+'</small>':'')+'</td><td class="v">'+(v!=null?verdict(v):'')+'</td><td class="n f">'+(v!=null?fan(v,n,m.date):'–')+'</td><td class="n">'+(v!=null?prs(v,n,m.date):'–')+'</td></tr>'};
+ let mk;
+ if(m.xi){const offs={},ons={};(m.subs||[]).forEach(x=>{(offs[x[1]]=offs[x[1]]||[]).push(x[0]);ons[x[2]]=x});
+  mk='<tr class="grp"><td colspan="4">Starting XI</td></tr>'+m.xi.map(n=>row(n,offs[n]?'Off '+esc(offs[n].join(', ')):'')).join("")+
+   ((m.subs||[]).length?'<tr class="grp"><td colspan="4">Substitutes</td></tr>'+m.subs.map(x=>row(x[2],(offs[x[2]]?'On '+esc(x[0])+' for '+esc(sur(x[1]))+', off '+esc(offs[x[2]].join(', ')):'On '+esc(x[0])+' for '+esc(sur(x[1]))))).join(""):'')+
+   (m.unused?'<tr class="un"><td colspan="4">Unused: '+m.unused.map(n=>esc(sur(n))).join(", ")+'</td></tr>':'')+
+   (m.subnote?'<tr class="un"><td colspan="4">'+esc(m.subnote)+'</td></tr>':'');}
+ else mk=Object.entries(m.r).sort((a,b)=>b[1]-a[1]).map(x=>row(x[0])).join("")+(m.subnote?'<tr class="un"><td colspan="4">'+esc(m.subnote)+'</td></tr>':'');
+ const gl=m.goals.map(g=>'<li><span class="m">'+esc(g[0])+'</span><span'+(g[3]?'':' class="o"')+'><b>'+esc(g[1])+'</b>'+(g[2]?' · assist '+esc(g[2]):'')+(g[4]?' · '+esc(g[4]):'')+(g[3]?'':' ('+esc(us?m.away:m.home)+')')+'</span></li>').join("");
+ const d=dt(m.date);
+ return '<article class="clip"><div class="mast"><span>The Bucks Diary · Sport</span><span>'+DAYF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="kick">'+esc(m.comp)+' · '+esc(m.venue)+'</div><h3>'+esc(m.head)+'</h3><div class="sl"><span>'+esc(m.home)+' <b>'+m.hg+'</b></span><span><b>'+m.ag+'</b> '+esc(m.away)+'</span><span class="ht">Half-time '+esc(m.ht)+'</span></div><div class="by">By the Diary\'s Silverlands correspondent</div><div class="cg"><div class="cols">'+m.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="box"><section><h4>Goals</h4><ul class="goals">'+gl+'</ul></section><section><h4>Match stats</h4>'+sb+'</section><section><h4>Player marks<span class="kh"><span class="f">Fans</span><span>Press</span></span></h4><table class="mkt"><tbody>'+mk+'</tbody></table></section></div></div></article>'};
+const clipN=n=>{const d=dt(n.date);return '<article class="clip'+(n.squad?'':' brief')+'"><div class="mast"><span>The Bucks Diary · Sport</span><span>'+DAYF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="kick">'+esc(n.kick)+'</div><h3>'+esc(n.head)+'</h3><div class="by">By the Diary\'s Silverlands correspondent</div>'+(n.squad?'<div class="cg"><div class="cols">'+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="box"><section><h4>Match facts</h4><table class="mkt"><tbody>'+n.facts.map(f=>'<tr><td>'+esc(f[0])+'</td><td style="text-align:right">'+esc(f[1])+'</td></tr>').join("")+'</tbody></table></section><section><h4>Named squad</h4><p style="margin:4px 0 0;font-size:15px">'+n.squad.map(esc).join(', ')+'</p></section><section><h4>Probable line-up</h4><table class="mkt"><tbody>'+n.probable.map(f=>'<tr><td style="width:5.5em;font-weight:700">'+esc(f[0])+'</td><td>'+esc(f[1])+'</td></tr>').join("")+'</tbody></table><p style="margin:6px 0 0;font-size:13px;color:var(--soft)">The Diary&#39;s best guess. The manager doesn&#39;t name his team in advance.</p></section></div></div>':'<div class="cols">'+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>')+'</article>'};
+const feed=[...M.map(m=>({d:+dt(m.date),k:0,h:clipM(m)})),...NEWS.map(n=>({d:+dt(n.date),k:1,h:clipN(n)}))].sort((a,b)=>b.d-a.d||a.k-b.k);
+document.getElementById("reps").innerHTML=feed.map(x=>x.h).join("");
+
+/* leaders */
+const G={},As={},R={};
+M.forEach(m=>{m.goals.forEach(g=>{if(!g[3])return;G[g[1]]=(G[g[1]]||0)+1;if(g[2])As[g[2]]=(As[g[2]]||0)+1});Object.entries(m.r).forEach(([n,v])=>{(R[n]=R[n]||[]).push(v)})});
+const gone=["A. Miller","Miller","S. Hall"];
+const lrows=(o,cls,dec)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,7),mx=Math.max(...e.map(x=>x[1]));
+ return e.map(x=>'<div class="lr"><span class="nm"'+(gone.includes(x[0])?' style="color:var(--mut)"':'')+'>'+esc(x[0])+'</span><span class="bar"><i class="'+cls+'" style="width:'+(dec?((x[1]-6)/(mx-6)*100):(x[1]/mx*100))+'%"></i></span><span class="v">'+(dec?x[1].toFixed(2):x[1])+'</span></div>').join("")};
+document.getElementById("lg").innerHTML=lrows(G,"r");
+const AN={};Object.entries(As).forEach(([k,v])=>{const n=k.includes(".")?k:k.replace(/^(\w)\w*\s?/,"");AN[k]=v});
+document.getElementById("la").innerHTML=lrows(As,"");
+const AV={};Object.entries(R).forEach(([n,a])=>AV[n]=a.reduce((s,v)=>s+v,0)/a.length);
+document.getElementById("lrt").innerHTML=lrows(AV,"g",1);
+
+/* fixtures */
+const resFor=f=>M.find(m=>+dt(m.date)===+dt(f.date));
+const pre=[...M.map(m=>({date:m.date,opp:m.home==="Buxton"?m.away:m.home,v:m.home==="Buxton"?"H":"A",comp:"FR",m})),...FIX.filter(f=>f.comp==="FR")];
+const li=f=>{const m=f.m||resFor(f);let tg='<span class="tag'+(f.comp==="NLN"?' lg':'')+'">'+esc(f.t||"")+'</span>';
+ if(m){const us=m.home==="Buxton",a=us?m.hg:m.ag,b=us?m.ag:m.hg;tg='<span class="tag '+(a>b?'w':a===b?'dr':'ls')+'">'+(a>b?'W':a===b?'D':'L')+' '+a+'-'+b+'</span>'}
+ const d=dt(f.date);return '<li><span class="d">'+d.getDate()+' '+MON[d.getMonth()]+'<small>'+DAYS[d.getDay()]+'</small></span><span class="c">'+esc(f.opp)+'<small>'+(f.v==="H"?'Home, The Tarmac Silverlands':'Away')+(f.comp==="NLN"&&PRED.indexOf(f.opp)>=0?' · tipped '+ord(PRED.indexOf(f.opp)+1):'')+'</small></span>'+tg+'</li>'};
+document.getElementById("fpre").innerHTML=pre.map(li).join("");
+document.getElementById("flg").innerHTML=FIX.filter(f=>f.comp==="NLN").map(li).join("");
+
+document.getElementById("pred").innerHTML=PRED.map((t,i)=>'<li class="'+(t==="Buxton"?'us ':'')+(i<5?'pz':i>19?'rz':'')+'">'+esc(t)+'</li>').join("");
+/* tactics */
+const XI=[["GK","Evans","Goalkeeper",[50,91]],["RB","Robinson","Full-back who overlaps",[85,72]],["CB","Cooper","Centre-back",[62,80]],["CB","Cousin-Dawson","Centre-back",[38,80]],["LB","Daley","Full-back who stays home",[15,74]],["DM","Kirby","Holding midfielder",[62,58]],["DM","Scales","Holding midfielder",[38,58]],["RW","Laing-Webster","Winger",[85,30],[85,55]],["LW","Peake","Winger",[15,30],[15,55]],["ST","Jake","Second striker",[38,17],[50,37]],["ST","Tuntulwana","Target man",[62,13]]];
+const P=document.getElementById("pitch");
+const ar=XI.filter(p=>p[4]).map(p=>'<line x1="'+p[3][0]+'" y1="'+(p[3][1]+4)+'" x2="'+p[4][0]+'" y2="'+(p[4][1]-1)+'" />').join("");
+P.insertAdjacentHTML("beforeend",'<svg class="arr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84a"/></marker></defs><g stroke="#ffd84a" stroke-width=".6" stroke-dasharray="1.6 1.2" marker-end="url(#ah)">'+ar+'</g></svg>'+XI.map(p=>'<div class="pl'+(p[0]==="GK"?' gk':'')+'" style="left:'+p[3][0]+'%;top:'+p[3][1]+'%"><i>'+esc(p[0])+'</i><span>'+esc(p[1])+'</span></div>').join(""));
+document.getElementById("roles").innerHTML=XI.map(p=>'<li><span>'+esc(p[1])+'</span><b>'+esc(p[2])+'</b></li>').join("");
+
+/* squad */
+const ST={};const add=(n,k)=>{ST[n]=ST[n]||{a:0,g:0,s:0,r:[]};ST[n][k]++};
+M.forEach(m=>{Object.entries(m.r).forEach(([n,v])=>{add(n,"a");ST[n].r.push(v)});m.goals.forEach(g=>{if(!g[3])return;const gn=Object.keys(m.r).find(k=>k.endsWith(g[1].replace(/^\w\.\s/,"")))||g[1];add(gn,"g");if(g[2]){const an=Object.keys(m.r).find(k=>k.endsWith(g[2].replace(/^\w\.\s/,"")))||g[2];add(an,"s")}})});
+document.getElementById("sqb").innerHTML=SQ.map(([grp,rows])=>'<tr class="grp"><td colspan="8">'+grp+'</td></tr>'+rows.map(r=>{const s=ST[r[3]]||{a:0,g:0,s:0,r:[]},av=s.r.length?(s.r.reduce((a,b)=>a+b,0)/s.r.length):null;
+ const bd=r[4]==="Youth"?'<span class="badge">16</span>':r[4]==="Loan"?'<span class="badge ln">Loan</span>':'';
+ return '<tr><td>'+esc(r[0])+(r[4]==="Youth"||r[4]==="Loan"?bd:'')+'</td><td>'+esc(r[1])+'</td><td class="n">'+(r[2]??'–')+'</td><td class="n">'+s.a+'</td><td class="n">'+s.g+'</td><td class="n">'+s.s+'</td><td class="n">'+(av?'<span class="rt '+rc(av)+'">'+av.toFixed(1)+'</span>':'–')+'</td><td class="hide">'+esc(r[4]&&r[4]!=="Youth"&&r[4]!=="Loan"?r[4]:r[4]==="Loan"?"From Ebbsfleet":"")+'</td></tr>'}).join("")).join("");
+
+/* transfers */
+const tl=a=>a.map(x=>'<li><span>'+esc(x[0])+'<small>'+esc(x[1])+'</small></span><span class="f">'+esc(x[2])+'</span></li>').join("");
+document.getElementById("tin").innerHTML=tl(TIN);document.getElementById("tout").innerHTML=tl(TOUT);
+}
+</script>
+</body>
+</html>
