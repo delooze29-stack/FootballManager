@@ -82,10 +82,22 @@ const M=[
   r:{"C. Kirby":7.4,"S. Tuntulwana":7.1,"G. Cooper":7.0,"L. Daley":6.9,"F. Cousin-Dawson":6.9,"S. Robinson":6.8,"J. Pescatore":6.7,"L. Stretch":6.6,"G. Siqueira":6.6,"H. Laing-Webster":6.6,"K. Burton":6.5,"L. Peake":6.5,"L. Lee":6.5,"L. Jake":6.3},
   xi:["L. Stretch","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","F. Cousin-Dawson","L. Jake","L. Peake","L. Lee","S. Tuntulwana"],
   subs:[["75'","S. Robinson","G. Siqueira"],["75'","L. Peake","H. Laing-Webster"],["80'","S. Tuntulwana","J. Pescatore"]],
-  unused:["H. Evans","K. Scales","A. Mee","W. Trueman"]}
+  unused:["H. Evans","K. Scales","A. Mee","W. Trueman"]},
+ {date:[2026,8,22],comp:"Enterprise North",home:"Buxton",away:"Hebburn",hg:3,ag:1,venue:"The Tarmac Silverlands",ht:"2-0",
+  head:"Lee hat-trick as Mee pulls the strings in first home win",
+  body:["Leon Lee wanted only an hour to turn a frustrating August into the best afternoon of Buxton's season. The 16-year-old scored all three goals against Hebburn, and Ashton Mee set up every one of them.",
+   "Lee opened the scoring after nine minutes with a neat finish into the bottom corner, then produced a goal fit to match George Moncur's effort at Bedford, curling Mee's pass into the top corner from 20 yards. He completed his hat-trick on the hour with a close-range finish, and finished the day with seven shots on target from the team's twelve.",
+   "Buxton faded after that, and Hebburn pulled one back with 18 minutes left when Ethan Wood punished a Kian Scales slip from 27 yards. Derby loanee Cruz Allen made his debut in a deeper midfield role and lasted until the 73rd minute. The win lifts the Bucks to sixth, inside the play-off places."],
+  goals:[["9'","L. Lee","Mee",1],["25'","L. Lee","Mee",1,"20-yard strike"],["60'","L. Lee","Mee",1],["72'","E. Wood","",0,"27-yard shot"]],
+  st:[["Possession",54,46,"%"],["Shots",12,10],["On target",7,3],["Clear-cut chances",2,0],["Corners",6,5],["Crosses completed",5,10,"%"]],
+  pom:["L. Lee",9.8],
+  r:{"L. Lee":9.8,"A. Mee":9.3,"S. Robinson":7.1,"G. Cooper":6.9,"L. Stretch":6.8,"W. Trueman":6.8,"L. Daley":6.7,"C. Kirby":6.7,"C. Allen":6.7,"K. Burton":6.6,"L. Peake":6.6,"J. Pescatore":6.6,"S. Tuntulwana":6.6,"L. Jake":6.4,"K. Scales":6.4},
+  xi:["L. Stretch","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","C. Allen","L. Jake","L. Peake","A. Mee","L. Lee"],
+  subs:[["65'","L. Peake","K. Scales"],["73'","C. Allen","S. Tuntulwana"],["81'","L. Jake","J. Pescatore"],["81'","G. Cooper","W. Trueman"]]}
 ];
-const TABLE=[["Spalding",3,3,0,0,7,2,9,5],["Darlington",3,2,1,0,5,1,7,4],["Southport",3,2,1,0,5,1,7,4],["Morecambe",3,2,1,0,4,1,7,3],["Scarborough Athletic",3,2,0,1,4,1,6,3],["Merthyr",3,2,0,1,4,3,6,1],["Macclesfield",3,2,0,1,3,2,6,1],["Brackley",3,2,0,1,2,1,6,1],["Chester",3,2,0,1,3,3,6,0],["Buxton",3,1,2,0,2,1,5,1],["South Shields",3,1,1,1,3,2,4,1],["Worksop",3,1,1,1,4,5,4,-1],["Oxford City",3,1,1,1,2,3,4,-1],["King\'s Lynn",3,1,1,1,1,2,4,-1],["Chorley",3,1,0,2,3,4,3,-1],["Hebburn",3,1,0,2,2,3,3,-1],["Hednesford",3,1,0,2,2,4,3,-2],["Spennymoor",3,1,0,2,3,6,3,-3],["Harborough",3,0,2,1,1,2,2,-1],["Hereford",3,0,2,1,1,2,2,-1],["Bedford",3,0,1,2,1,3,1,-2],["Radcliffe",3,0,1,2,1,3,1,-2],["Marine",3,0,1,2,1,5,1,-4],["AFC Telford",3,0,0,3,2,6,0,-4]];
-const TABLE_AFTER="after matchday 3, 18 August";
+/* TABLE rows: team, P, W, D, L, F, A, Pts, GD */
+const TABLE=[["Southport",4,3,1,0,10,2,10,8],["Darlington",4,3,1,0,7,2,10,5],["Spalding",4,3,0,1,7,4,9,3],["Chester",4,3,0,1,5,3,9,2],["Brackley",4,3,0,1,3,1,9,2],["Buxton",4,2,2,0,5,2,8,3],["Morecambe",4,2,2,0,4,1,8,3],["South Shields",4,2,1,1,5,3,7,2],["Worksop",4,2,1,1,6,5,7,1],["Scarborough Athletic",4,2,0,2,5,3,6,2],["Chorley",4,2,0,2,5,5,6,0],["Merthyr",4,2,0,2,5,5,6,0],["Hednesford",4,2,0,2,4,4,6,0],["Macclesfield",4,2,0,2,3,3,6,0],["Spennymoor",4,2,0,2,6,7,6,-1],["King\'s Lynn",4,1,2,1,2,3,5,-1],["Oxford City",4,1,1,2,3,6,4,-3],["Hebburn",4,1,0,3,3,6,3,-3],["Harborough",4,0,2,2,2,4,2,-2],["Radcliffe",4,0,2,2,1,3,2,-2],["Hereford",4,0,2,2,1,4,2,-3],["Marine",4,0,2,2,2,6,2,-4],["Bedford",4,0,1,3,2,8,1,-6],["AFC Telford",4,0,0,4,2,8,0,-6]];
+const TABLE_AFTER="after matchday 4, 22 August";
 const PRED=["South Shields","Morecambe","Hednesford","Chester","Spennymoor","Scarborough Athletic","Brackley","Macclesfield","Buxton","Oxford City","Merthyr","Spalding","King's Lynn","Radcliffe","Southport","Darlington","Bedford","Harborough","Chorley","AFC Telford","Worksop","Marine","Hereford","Hebburn"];
 const NEWS=[{date:[2026,8,22],kick:"Match preview · Enterprise National League North",head:"Hebburn visit with the Bucks chasing a first home win since day one",
   points:[["Expectation","Buxton are favourites, and the board and fans both want a win. Hebburn were tipped for bottom by the media, though a 2-0 win over Worksop has them 16th."],
@@ -102,7 +114,7 @@ const NEWS=[{date:[2026,8,22],kick:"Match preview · Enterprise National League 
    "Allen is quick, has a very strong left foot and likes to shoot from distance, and he has the stamina to cover every blade of grass. The board have described themselves as excited by the deal, and supporters expect him to go straight into the side, where he could form a partnership with Connor Kirby or add some much-needed spark out wide."]},
 {date:[2026,8,19],kick:"Transfer talk",head:"Lincoln boss spotted at The New Eyrie as Lee interest grows",
   body:["Lincoln manager Chris Cohen was in the crowd for Buxton's draw at Bedford, and the talk in the stands was that he was there to watch Leon Lee. Lincoln are said to have been tracking the 16-year-old striker for some time, and they join Portsmouth on the list of clubs keeping tabs on him.",
-   "Lee started up front at Bedford and set up three chances. Buxton have given no indication they want to sell."]},
+   "Lee started up front at Bedford and set up three chances. Buxton have given no indication they want to sell, and Cohen has since denied he was there to scout Lee."]},
 {date:[2026,8,18],kick:"Midweek preview · Enterprise National League North",head:"New approach for the trip to winless Bedford",
   body:["After two goalless hours of football against Hereford and Southport, Mathew Doughty is ringing the changes for Tuesday night's trip to The New Eyrie. Out goes the wing play that has produced almost no successful crosses in three games, and in comes a more direct, counter-attacking style built around the pace of Lewis Jake and Sisa Tuntulwana.",
    "Bedford have lost both of their games and sit 22nd. Leon Lee, who rates as the side's best fit up front in the new system, is set for a start alongside Tuntulwana, with Jake moving out to the right."],
