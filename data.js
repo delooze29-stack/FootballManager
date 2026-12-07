@@ -58,10 +58,23 @@ const M=[
   r:{"L. Stretch":7.5,"K. Burton":7.4,"L. Daley":7.3,"L. Jake":7.1,"S. Robinson":7.0,"C. Kirby":6.8,"M. Barrett":6.8,"F. Cousin-Dawson":6.8,"G. Cooper":6.7,"K. Scales":6.7,"A. Mee":6.7,"L. Lee":6.7,"M. Woltman":6.7,"S. Tuntulwana":6.5,"H. Laing-Webster":6.3,"L. Peake":6.2},
   xi:["L. Stretch","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","L. Jake","S. Tuntulwana"],
   subs:[["70'","K. Scales","A. Mee"],["70'","L. Jake","L. Lee"],["81'","G. Cooper","M. Barrett"],["81'","C. Kirby","F. Cousin-Dawson"],["90'","L. Peake","M. Woltman"]],
-  unused:["L. Brockbank","G. Siqueira"]}
+  unused:["L. Brockbank","G. Siqueira"]},
+ {date:[2026,8,15],comp:"Enterprise North",home:"Southport",away:"Buxton",hg:0,ag:0,venue:"Haig Avenue",ht:"0-0",
+  head:"Bucks dig in for a point at Haig Avenue",
+  body:["Not one for the highlights reel. Buxton left Haig Avenue with a goalless draw and a point they had to work hard for, on an afternoon when Southport had the ball, the shots and most of the pressure.",
+   "The hosts finished with 15 attempts to Buxton's seven, but for all their possession they never carved out a clear-cut chance, and neither did the Bucks. Logan Stretch dealt with everything on target, while Kieran Burton and Luke Daley were again the pick of a back four that has now kept two clean sheets in two league games.",
+   "Going forward it was hard going. Buxton's crosses failed to find a team-mate all afternoon and Sisa Tuntulwana was well marshalled. Leon Lee and Josh Pescatore came on for the final 20 minutes, and Gui Siqueira made his professional debut late on to a warm reception from the travelling fans. Doughty's honest verdict: lucky to take a point, but four from two games is a start most would have taken."],
+  goals:[],
+  st:[["Possession",56,44,"%"],["Shots",15,7],["On target",6,4],["Clear-cut chances",0,0],["Corners",6,4],["Crosses completed",3,0,"%"]],
+  pom:["M. Davies (Southport)",7.6],
+  r:{"L. Daley":7.4,"L. Stretch":7.3,"K. Burton":7.2,"C. Kirby":6.9,"W. Trueman":6.8,"S. Robinson":6.7,"M. Barrett":6.7,"G. Siqueira":6.6,"J. Pescatore":6.5,"L. Lee":6.5,"L. Peake":6.4,"H. Laing-Webster":6.3,"S. Tuntulwana":6.3,"K. Scales":6.1,"L. Jake":6.1},
+  xi:["L. Stretch","S. Robinson","M. Barrett","K. Burton","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","L. Jake","S. Tuntulwana"],
+  subs:[["70'","H. Laing-Webster","J. Pescatore"],["70'","S. Tuntulwana","L. Lee"],["82'","S. Robinson","G. Siqueira"],["82'","K. Scales","W. Trueman"]],
+  unused:["H. Evans","F. Cousin-Dawson","G. Cooper"]}
 ];
-const TABLE=[["Macclesfield",1,1,0,0,2,0,3],["Morecambe",1,1,0,0,2,0,3],["Southport",1,1,0,0,2,0,3],["Spalding",1,1,0,0,2,1,3],["Brackley",1,1,0,0,1,0,3],["Buxton",1,1,0,0,1,0,3],["Chester",1,1,0,0,1,0,3],["Merthyr",1,1,0,0,1,0,3],["Oxford City",1,1,0,0,1,0,3],["Scarborough Athletic",1,1,0,0,1,0,3],["Darlington",1,0,1,0,1,1,1],["Worksop",1,0,1,0,1,1,1],["Harborough",1,0,1,0,0,0,1],["King's Lynn",1,0,1,0,0,0,1],["Radcliffe",1,0,0,1,1,2,0],["AFC Telford",1,0,0,1,0,1,0],["Bedford",1,0,0,1,0,1,0],["Chorley",1,0,0,1,0,1,0],["Hednesford",1,0,0,1,0,1,0],["Hereford",1,0,0,1,0,1,0],["South Shields",1,0,0,1,0,1,0],["Hebburn",1,0,0,1,0,2,0],["Marine",1,0,0,1,0,2,0],["Spennymoor",1,0,0,1,0,2,0]];
-const TABLE_AFTER="after matchday 1, 8 August";
+/* TABLE rows: team, P, W, D, L, F, A, Pts, GD (F and A null when not shown on the screen) */
+const TABLE=[["Spalding",2,2,0,0,null,null,6,3],["Morecambe",2,2,0,0,null,null,6,3],["Chester",2,2,0,0,null,null,6,3],["Macclesfield",2,2,0,0,null,null,6,3],["Brackley",2,2,0,0,null,null,6,2],["Southport",2,1,1,0,null,null,4,2],["Worksop",2,1,1,0,null,null,4,1],["Darlington",2,1,1,0,null,null,4,1],["Buxton",2,1,1,0,1,0,4,1],["South Shields",2,1,0,1,null,null,3,1],["Spennymoor",2,1,0,1,null,null,3,0],["Hednesford",2,1,0,1,null,null,3,0],["Scarborough Athletic",2,1,0,1,null,null,3,0],["Merthyr",2,1,0,1,null,null,3,-1],["Oxford City",2,1,0,1,null,null,3,-1],["Harborough",2,0,1,1,null,null,1,-1],["Hereford",2,0,1,1,null,null,1,-1],["Marine",2,0,1,1,null,null,1,-2],["King's Lynn",2,0,1,1,null,null,1,-2],["AFC Telford",2,0,0,2,null,null,0,-2],["Radcliffe",2,0,0,2,null,null,0,-2],["Bedford",2,0,0,2,null,null,0,-2],["Chorley",2,0,0,2,null,null,0,-3],["Hebburn",2,0,0,2,null,null,0,-3]];
+const TABLE_AFTER="after matchday 2, 15 August";
 const PRED=["South Shields","Morecambe","Hednesford","Chester","Spennymoor","Scarborough Athletic","Brackley","Macclesfield","Buxton","Oxford City","Merthyr","Spalding","King's Lynn","Radcliffe","Southport","Darlington","Bedford","Harborough","Chorley","AFC Telford","Worksop","Marine","Hereford","Hebburn"];
 const NEWS=[{date:[2026,8,15],kick:"Away day · Enterprise National League North",head:"Five things to know before the Bucks head to high-flying Southport",
   points:[["Form says Southport","Mark Duffy's side started with a 2-0 win at Hebburn and sit third. The media tipped them for 15th in pre-season, so they're already ahead of schedule."],

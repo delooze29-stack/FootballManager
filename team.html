@@ -154,6 +154,7 @@ tr.cut td{border-bottom:2px solid var(--ink)}
 <script src="data.js"></script>
 <script>
 {
+const G8=t=>t[8]!=null?t[8]:t[5]-t[6];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAY=["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const dt=a=>new Date(a[0],a[1]-1,a[2]);
@@ -192,7 +193,7 @@ document.getElementById("grid").innerHTML=items.slice(5,13).map((s,i)=>card(s,i+
 /* table */
 const formOf=t=>{if(t[0]==="Buxton")return league.map(res);const o=[];if(t[1]===t[2])for(let i=0;i<t[1];i++)o.push("W");else if(t[1]===t[3])for(let i=0;i<t[1];i++)o.push("D");else if(t[1]===t[4])for(let i=0;i<t[1];i++)o.push("L");return o};
 const col={W:"var(--w)",D:"var(--d)",L:"var(--l)"};
-document.getElementById("tbody").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]==="Buxton"?'us ':'')+(i===6||i===19?'cut':'')+'"><td>'+(i+1)+'</td><td>'+esc(t[0])+'</td><td>'+t[1]+'</td>'+t.slice(2,7).map(v=>'<td class="hm">'+v+'</td>').join("")+'<td>'+(t[5]-t[6]>0?'+':'')+(t[5]-t[6])+'</td><td class="pts">'+t[7]+'</td><td><span class="frm">'+formOf(t).slice(-5).map(r=>'<i style="background:'+col[r]+'">'+r+'</i>').join("")+'</span></td></tr>').join("");
+document.getElementById("tbody").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]==="Buxton"?'us ':'')+(i===6||i===19?'cut':'')+'"><td>'+(i+1)+'</td><td>'+esc(t[0])+'</td><td>'+t[1]+'</td>'+t.slice(2,7).map(v=>'<td class="hm">'+(v==null?'–':v)+'</td>').join("")+'<td>'+(G8(t)>0?'+':'')+G8(t)+'</td><td class="pts">'+t[7]+'</td><td><span class="frm">'+formOf(t).slice(-5).map(r=>'<i style="background:'+col[r]+'">'+r+'</i>').join("")+'</span></td></tr>').join("");
 document.getElementById("tnote").textContent="Table "+TABLE_AFTER+". Lines mark the play-off places (top seven) and relegation (bottom four).";
 
 /* leaders, league only */

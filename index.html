@@ -366,6 +366,7 @@ h3{font-size:26px}
 <script src="data.js"></script>
 <script>
 {
+const G8=t=>t[8]!=null?t[8]:t[5]-t[6];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DAYF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dt=a=>new Date(a[0],a[1]-1,a[2]);
@@ -442,7 +443,7 @@ document.getElementById("flg").innerHTML=FIX.filter(f=>f.comp==="NLN").map(li).j
 
 document.getElementById("pred").innerHTML=PRED.map((t,i)=>'<li class="'+(t==="Buxton"?'us ':'')+(i<5?'pz':i>19?'rz':'')+'">'+esc(t)+'</li>').join("");
 document.getElementById("tafter").textContent="Enterprise National League North, "+TABLE_AFTER+". Green: play-off places. Red: relegation.";
-document.getElementById("ltb").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]==="Buxton"?'us ':'')+(i<7?'po':i>19?'rz':'')+'"><td class="n">'+(i+1)+'</td><td>'+esc(t[0])+'</td>'+t.slice(1,7).map(v=>'<td class="n">'+v+'</td>').join("")+'<td class="n">'+(t[5]-t[6]>0?'+':'')+(t[5]-t[6])+'</td><td class="n"><b>'+t[7]+'</b></td></tr>').join("");
+document.getElementById("ltb").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]==="Buxton"?'us ':'')+(i<7?'po':i>19?'rz':'')+'"><td class="n">'+(i+1)+'</td><td>'+esc(t[0])+'</td>'+t.slice(1,7).map(v=>'<td class="n">'+(v==null?'–':v)+'</td>').join("")+'<td class="n">'+(G8(t)>0?'+':'')+G8(t)+'</td><td class="n"><b>'+t[7]+'</b></td></tr>').join("");
 /* tactics */
 const XI=[["GK","Evans","Goalkeeper",[50,91]],["RB","Robinson","Full-back who overlaps",[85,72]],["CB","Cooper","Centre-back",[62,80]],["CB","Cousin-Dawson","Centre-back",[38,80]],["LB","Daley","Full-back who stays home",[15,74]],["DM","Kirby","Holding midfielder",[62,58]],["DM","Scales","Holding midfielder",[38,58]],["RW","Laing-Webster","Winger",[85,30],[85,55]],["LW","Peake","Winger",[15,30],[15,55]],["ST","Jake","Second striker",[38,17],[50,37]],["ST","Tuntulwana","Target man",[62,13]]];
 const P=document.getElementById("pitch");
