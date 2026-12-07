@@ -43,7 +43,7 @@ h3{font-size:26px}
 <div class="fmb">A Football Manager 27 save game diary. Not real news, and not connected to Buxton FC.</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Doughty's <b>Bucks</b> Diary</a>
-  <nav class="nav" aria-label="Sections"><a href="#preview">Preview</a><a href="#gaffer">Gaffer</a><a href="#reports">Reports</a><a href="#stats">Stats</a><a href="#fixtures">Fixtures</a><a href="#tactics">Tactics</a><a href="#squad">Squad</a><a href="#signings">Signings</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="team.html">Team hub</a><a href="#preview">Preview</a><a href="#gaffer">Gaffer</a><a href="#reports">Reports</a><a href="#stats">Stats</a><a href="#fixtures">Fixtures</a><a href="#tactics">Tactics</a><a href="#squad">Squad</a><a href="#signings">Signings</a></nav>
 </div></header>
 
 <style>
@@ -213,7 +213,8 @@ h3{font-size:26px}
 .mkt td small{display:block;font-size:12px;color:var(--soft);font-weight:400}
 .mkt tr.grp td{font:700 13px "Oswald",Impact,sans-serif;padding-top:10px;border-bottom:1px solid #1b1b1b}
 .mkt tr.un td{font-size:13px;color:var(--soft);border:0;padding-top:8px}
-.clip.brief{max-width:860px}.clip.brief h3{font-size:clamp(26px,3.2vw,38px)}
+.clip.brief{max-width:860px}
+.five{margin:0 0 12px;padding-left:1.4em}.five li{margin:0 0 10px;break-inside:avoid}.five li::marker{font:700 1.1em 'Oswald',Impact,sans-serif;color:var(--blue)}.clip.brief h3{font-size:clamp(26px,3.2vw,38px)}
 .kh{font:600 12px "Source Sans 3",sans-serif;display:flex;gap:10px}.kh .f{color:var(--blue)}
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.clip{transform:none!important}.cols{columns:1}.mkt td.v{display:none}}
@@ -362,6 +363,7 @@ h3{font-size:26px}
   <p>A game diary for fun. Not affiliated with Buxton FC, the National League or Sports Interactive.</p>
 </div></footer>
 
+<script src="data.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -376,94 +378,6 @@ const mark=(r,k,w)=>{const p=k<w[0]?Math.ceil(r):k<w[0]+w[1]?Math.round(r):Math.
 const fan=(r,n="",d="")=>mark(r,hsh("f"+n+d),[45,35]),prs=(r,n="",d="")=>mark(r,hsh("p"+n+d),[20,35]);
 const verdict=r=>r>=8.5?"Unplayable":r>=7.5?"Excellent":r>=7?"Solid":r>=6.6?"Steady":r>=6?"Quiet day":"Off the pace";
 
-/* Matches: newest last. Add a new object after each game. */
-const M=[
- {date:[2026,7,18],comp:"Friendly",home:"Wingate & Finchley",away:"Buxton",hg:2,ag:2,venue:"The Maurice Rebak Stadium",ht:"2-1",
-  head:"Second-half fightback earns a draw on Doughty's debut",
-  body:["It took Wingate & Finchley less than two minutes to spoil the new manager's first afternoon. Akinola finished off a Kashket move, and when Kashket added a second on 23 minutes, the Bucks looked like a side still learning each other's names.",
-   "The visitors' midfield pair were being outnumbered by Watt, Lowe and Akinola. Sisa Tuntulwana dragged Buxton back into it on 38 minutes from Connor Kirby's pass, and half-time brought the change that turned the game: Kian Scales dropped into a holding role beside Kirby, Josh Shaw came on at left-back and 16-year-old Lewis Jake went out wide.",
-   "From then on it was one-way traffic. Trialist Amari Miller levelled seven minutes after the restart from Sammy Robinson's cross, and the Bucks finished with more shots (16 to 12) and the better chances. Harry Laing-Webster lit up his half-hour off the bench and was the best player on the pitch."],
-  goals:[["2'","Akinola","Kashket",0],["23'","Kashket","Watt",0],["38'","Tuntulwana","Kirby",1],["52'","A. Miller","Robinson",1]],
-  st:[["Possession",50,50,"%"],["Shots",12,16],["On target",5,6],["Corners",4,4],["Clear-cut chances",1,2],["Crosses completed",17,21,"%"]],
-  pom:["H. Laing-Webster",7.9],
-  xi:["H. Evans","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","S. Hall","A. Miller","S. Tuntulwana","L. Lee"],
-  subs:[["HT","L. Daley","J. Shaw"],["HT","L. Lee","L. Jake"],["62'","S. Hall","H. Laing-Webster"],["90'","G. Cooper","W. Trueman"],["90'","K. Burton","F. Cousin-Dawson"],["90'","S. Tuntulwana","O. Devonport"]],
-  unused:["K. Johnson","G. Siqueira","L. Peake","M. Woltman","A. Mee","D. Mantle","L. Brockbank","J. Johnston","J. Pescatore"],
-  r:{"H. Laing-Webster":7.9,"C. Kirby":7.4,"A. Miller":7.4,"S. Tuntulwana":7.2,"S. Robinson":7.0,"J. Shaw":6.9,"G. Cooper":6.8,"W. Trueman":6.8,"H. Evans":6.7,"L. Lee":6.7,"F. Cousin-Dawson":6.7,"O. Devonport":6.7,"K. Burton":6.6,"K. Scales":6.6,"L. Daley":6.5,"L. Jake":6.4,"S. Hall":6.1}},
- {date:[2026,7,21],comp:"Friendly",home:"Belper",away:"Buxton",hg:0,ag:5,venue:"Christchurch Meadow",ht:"0-2",
-  head:"Laing-Webster runs riot as the Bucks hit five at Belper",
-  body:["If the first friendly was about finding a shape, the second was about enjoying it. With the two holding midfielders now settled, Belper managed a single shot on target all night, and Buxton never looked back after Sisa Tuntulwana opened the scoring on 25 minutes from another Connor Kirby pass.",
-   "Harry Laing-Webster was the story. The 16-year-old put 14 crosses into the box, created five chances and set up Lewis Jake for the second in first-half stoppage time. George Cooper made it three a minute after the break from new loan signing Lennon Peake's delivery, and Kirby got the goal his passing deserved on 53 minutes, teed up by Jake.",
-   "Leon Lee, another 16-year-old, tapped in the fifth from Laing-Webster's cross with eight minutes left. Buxton had four clear-cut chances to Belper's none, and Laing-Webster was a runaway choice for player of the match. The only blot on his night was a late yellow card."],
-  goals:[["25'","Tuntulwana","Kirby",1],["45+1'","L. Jake","Laing-Webster",1],["46'","G. Cooper","Peake",1],["53'","C. Kirby","L. Jake",1],["82'","L. Lee","Laing-Webster",1]],
-  st:[["Possession",46,54,"%"],["Shots",6,15],["On target",1,5],["Corners",3,5],["Clear-cut chances",0,4],["Crosses completed",7,27,"%"]],
-  pom:["H. Laing-Webster",9.3],
-  xi:["H. Evans","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","S. Tuntulwana","L. Jake"],
-  subs:[["69'","G. Cooper","F. Cousin-Dawson"],["69'","K. Burton","J. Shaw"],["69'","C. Kirby","W. Trueman"],["69'","K. Scales","A. Mee"],["69'","S. Tuntulwana","L. Lee"],["69'","L. Jake","J. Johnston"]],
-  unused:["K. Johnson","G. Siqueira","M. Woltman","O. Devonport","D. Mantle","L. Brockbank","J. Pescatore"],
-  r:{"H. Laing-Webster":9.3,"S. Tuntulwana":8.2,"C. Kirby":7.9,"L. Jake":7.9,"G. Cooper":7.8,"H. Evans":7.6,"L. Lee":7.4,"L. Daley":7.2,"F. Cousin-Dawson":7.2,"S. Robinson":7.0,"L. Peake":7.0,"K. Burton":6.9,"J. Shaw":6.9,"K. Scales":6.7,"A. Mee":6.7,"W. Trueman":6.7,"J. Johnston":6.6}},
- {date:[2026,7,25],comp:"Friendly",home:"Ilkeston",away:"Buxton",hg:0,ag:2,venue:"New Manor Ground",ht:"0-1",
-  head:"Kirby's free kick and Johnston's late strike win an untidy one at Ilkeston",
-  body:["Ilkeston had more of the ball and twice as many shots on a drizzly afternoon at the New Manor Ground, but Buxton took their chances. Connor Kirby curled a free kick into the top corner from the edge of the area after 11 minutes, four minutes after picking up a booking.",
-   "The wing play that took Belper apart never got going. Of almost 30 Buxton crosses, only one found a team-mate: Harry Laing-Webster went 0 from 6, Lennon Peake 0 from 8 and Sammy Robinson 0 from 5, and Sisa Tuntulwana won only three of his seven headers. The Bucks also had a goal ruled out for offside that looked onside from the dugout.",
-   "The defence held firm. Harry Evans saved all four efforts on target, Finn Cousin-Dawson won all seven of his aerial duels and Luke Daley made six interceptions. With legs tiring in the third game in eight days, a wave of second-half changes left several players out of position, but with a minute left Johnny Johnston pounced on a Jack Thompson error to drive in a low second. Kirby was named player of the match."],
-  goals:[["11'","C. Kirby","",1,"free kick"],["89'","J. Johnston","",1,"after a defensive error"]],
-  st:[["Possession",58,42,"%"],["Shots",14,7],["On target",4,3],["Clear-cut chances",0,1],["Corners",4,2],["Crosses completed",6,2,"%"]],
-  pom:["C. Kirby",7.5],
-  xi:["H. Evans","S. Robinson","G. Cooper","F. Cousin-Dawson","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","S. Tuntulwana","L. Jake"],
-  subs:[["HT","G. Cooper","K. Burton"],["72'","H. Laing-Webster","J. Johnston"],["72'","L. Peake","M. Woltman"],["72'","S. Tuntulwana","L. Lee"],["82'","S. Robinson","G. Siqueira"],["82'","C. Kirby","W. Trueman"],["82'","K. Scales","A. Mee"],["90'","L. Daley","L. Brockbank"],["90'","K. Burton","J. Shaw"]],
-  unused:["K. Johnson","O. Devonport","D. Mantle","J. Pescatore"],
-  r:{"C. Kirby":7.5,"F. Cousin-Dawson":7.5,"H. Evans":7.4,"J. Johnston":7.4,"L. Daley":7.1,"W. Trueman":6.9,"G. Cooper":6.8,"G. Siqueira":6.7,"L. Lee":6.7,"J. Shaw":6.7,"M. Woltman":6.7,"K. Burton":6.7,"A. Mee":6.7,"L. Brockbank":6.7,"L. Jake":6.6,"K. Scales":6.5,"H. Laing-Webster":6.4,"S. Tuntulwana":6.4,"L. Peake":6.3,"S. Robinson":6.2}},
- {date:[2026,8,1],comp:"Friendly",home:"Buxton",away:"Enfield Town",hg:1,ag:1,venue:"The Tarmac Silverlands",ht:"1-0",
-  head:"Stoppage-time sucker punch spoils Doughty's Silverlands bow",
-  body:["Mathew Doughty's first game at the Tarmac Silverlands was seconds away from ending in a win. In front of 296 fans in the drizzle, Buxton had the better of the afternoon, with 57% of the ball, 12 shots to Enfield's 8 and the only clear-cut chance of the game, and led through Leon Lee's volley from inside the six-yard box, set up by Ashton Mee, on the stroke of half-time.",
-   "With the National League North opener against Hereford a week away, the manager rang the changes after the break to protect tired legs. Lee stayed on in search of a second goal to settle it, and the Bucks kept pressing, winning eight corners to Enfield's four.",
-   "It wasn't enough. Only a minute of stoppage time was signalled, but with the clock past it, a long ball over the top found Luke May-Parrott, who volleyed in from close range. Enfield's players admitted afterwards they had been fortunate to escape with a draw. Kieran Burton was the pick of the home defence, and Mee finished the game leading the line."],
-  goals:[["45+1'","L. Lee","Mee",1,"volley from six yards"],["90+3'","L. May-Parrott","Rydings",0]],
-  st:[["Possession",57,43,"%"],["Shots",12,8],["On target",5,3],["Clear-cut chances",1,0],["Corners",8,4],["Crosses completed",7,6,"%"]],
-  pom:["L. May-Parrott (Enfield)",7.8],
-  r:{"A. Mee":7.8,"K. Burton":7.4,"L. Lee":7.0,"L. Stretch":6.8,"C. Hold":6.7,"M. Barrett":6.6,"L. Brockbank":6.6,"F. Cousin-Dawson":6.6,"L. Jake":6.6,"J. Johnston":6.5,"G. Siqueira":6.3,"W. Trueman":6.3},
-  subnote:"Marks for the eleven who finished the game, plus Craig Hold. Full line-up and substitution times to follow."},
- {date:[2026,8,8],comp:"Enterprise North",home:"Buxton",away:"Hereford",hg:1,ag:0,venue:"The Tarmac Silverlands",ht:"1-0",
-  head:"Jake's penalty edges a flat opener as Stretch keeps Hereford out",
-  body:["It wasn't pretty, but it was three points. Lewis Jake's 30th-minute penalty, tucked into the bottom corner, was enough to beat Hereford in front of 1,112 at the Tarmac Silverlands and leave Buxton sixth after the opening day.",
-   "Hereford, tipped by the media to struggle, had more of the ball, and their five-man defence dealt comfortably with Buxton's wide play. The Bucks sent in around forty crosses and found a team-mate with one of them, and clear-cut chances were scarce at either end.",
-   "Logan Stretch made the difference at the other end, keeping a clean sheet on his league debut and taking the player of the match award, with Kieran Burton and Luke Daley solid in front of him. Leon Lee and Ashton Mee replaced Jake and Kian Scales with twenty minutes left, and record signing Mason Barrett made his debut from the bench late on. Verdicts in the stands ranged from 'so dull' to 'a brilliant defensive performance'."],
-  goals:[["30'","L. Jake","",1,"penalty"]],
-  st:[["Possession",45,55,"%"],["Shots",11,7],["On target",3,2],["Clear-cut chances",1,1],["Corners",5,4],["Crosses completed",2,3,"%"]],
-  pom:["L. Stretch",7.5],
-  r:{"L. Stretch":7.5,"K. Burton":7.4,"L. Daley":7.3,"L. Jake":7.1,"S. Robinson":7.0,"C. Kirby":6.8,"M. Barrett":6.8,"F. Cousin-Dawson":6.8,"G. Cooper":6.7,"K. Scales":6.7,"A. Mee":6.7,"L. Lee":6.7,"M. Woltman":6.7,"S. Tuntulwana":6.5,"H. Laing-Webster":6.3,"L. Peake":6.2},
-  xi:["L. Stretch","S. Robinson","G. Cooper","K. Burton","L. Daley","C. Kirby","K. Scales","H. Laing-Webster","L. Peake","L. Jake","S. Tuntulwana"],
-  subs:[["70'","K. Scales","A. Mee"],["70'","L. Jake","L. Lee"],["81'","G. Cooper","M. Barrett"],["81'","C. Kirby","F. Cousin-Dawson"],["90'","L. Peake","M. Woltman"]],
-  unused:["L. Brockbank","G. Siqueira"]}
-];
-const TABLE=[["Macclesfield",1,1,0,0,2,0,3],["Morecambe",1,1,0,0,2,0,3],["Southport",1,1,0,0,2,0,3],["Spalding",1,1,0,0,2,1,3],["Brackley",1,1,0,0,1,0,3],["Buxton",1,1,0,0,1,0,3],["Chester",1,1,0,0,1,0,3],["Merthyr",1,1,0,0,1,0,3],["Oxford City",1,1,0,0,1,0,3],["Scarborough Athletic",1,1,0,0,1,0,3],["Darlington",1,0,1,0,1,1,1],["Worksop",1,0,1,0,1,1,1],["Harborough",1,0,1,0,0,0,1],["King's Lynn",1,0,1,0,0,0,1],["Radcliffe",1,0,0,1,1,2,0],["AFC Telford",1,0,0,1,0,1,0],["Bedford",1,0,0,1,0,1,0],["Chorley",1,0,0,1,0,1,0],["Hednesford",1,0,0,1,0,1,0],["Hereford",1,0,0,1,0,1,0],["South Shields",1,0,0,1,0,1,0],["Hebburn",1,0,0,1,0,2,0],["Marine",1,0,0,1,0,2,0],["Spennymoor",1,0,0,1,0,2,0]];
-const TABLE_AFTER="after matchday 1, 8 August";
-const PRED=["South Shields","Morecambe","Hednesford","Chester","Spennymoor","Scarborough Athletic","Brackley","Macclesfield","Buxton","Oxford City","Merthyr","Spalding","King's Lynn","Radcliffe","Southport","Darlington","Bedford","Harborough","Chorley","AFC Telford","Worksop","Marine","Hereford","Hebburn"];
-const NEWS=[{date:[2026,8,9],kick:"Records",head:"Sixteen-year-old Jake makes Bucks and league history",
-  body:["Lewis Jake's penalty against Hereford was a big moment for more than the three points. At 16 years and 35 days, he became Buxton's youngest ever goalscorer, and the youngest scorer in the history of the Enterprise National League North, beating the previous record by almost three months.",
-   "It was also his first league appearance, which makes him the youngest player ever to turn out for the club. Not bad for a teenager who only arrived at the Silverlands this summer after leaving another club's youth set-up."]},
-{date:[2026,8,8],kick:"Match preview · Enterprise National League North",head:"Bucks open the season against tipped-to-struggle Hereford",
-  body:["The waiting is over. Buxton begin their Enterprise National League North campaign at the Tarmac Silverlands this afternoon against Hereford, a side the media have tipped for 23rd. The board and supporters both expect a win, and 46% of fans and pundits polled back the Bucks, against 28% for the visitors and 26% for a draw.",
-   "Mathew Doughty was bullish at his pre-match press conference: \"Our preparation is complete and I know the players will get a good result.\" His opposite number Aaron Downes, in charge of Hereford since February, was more guarded about facing a new manager: \"I don't really know what to expect, it's part of the charm of football isn't it?\"",
-   "Hereford usually line up with five at the back and wing-backs, and arrive short-handed. Lewis Hudson (knee ligaments) and Fin Holmes (hamstring) are injured, and Kyle Howkins is suspended. Buxton are without Tony Weston (torn thigh) and Josh Shaw (hernia), while Leon Lee and Ashton Mee have shaken off minor knocks but are still short of full fitness.",
-   "All eyes will be on Mason Barrett. The centre-back from Wealdstone, the club's record signing, is in line for his competitive debut, something both the chairman and the fans have said they want to see."],
-  squad:["Barrett","Brockbank","Burton","Cooper","Cousin-Dawson","Daley","Evans","Jake","Kirby","Laing-Webster","Lee","Mee","Peake","Scales","Siqueira","Stretch","Tuntulwana","Woltman"],
-  probable:[["Goal","Stretch"],["Defence","Siqueira, Barrett, Burton, Daley"],["Midfield","Kirby, Cousin-Dawson or Scales, Laing-Webster, Peake"],["Attack","Tuntulwana, with Jake, Mee or Lee in support"]],
-  facts:[["Kick-off","3pm, Sat 8 Aug"],["Venue","Tarmac Silverlands"],["Referee","Elliott Swallow"],["Media tip","Buxton 9th, Hereford 23rd"]]},
-{date:[2026,8,1],kick:"Transfer talk",head:"Portsmouth eye Bucks teenager Lee",
-  body:["Championship side Portsmouth have registered an active interest in Buxton's 16-year-old striker Leon Lee. Their scouts' view is that he has significant potential and could break into a first team sooner than expected.",
-   "It has been quite a summer for the academy graduate. Lee came off the bench to score against Belper, then struck again against Enfield Town on his first appearance at the Tarmac Silverlands, a close-range volley on the stroke of half-time.",
-   "No bid has been made, and Lee is under contract until 2028. With a manager who has spoken about developing young players and making money for the club's long-term plans, any approach is likely to be measured against what a season of regular football could do for his value."]}];
-const FIX=[
- 
- {date:[2026,8,8],opp:"Hereford",v:"H",comp:"NLN",t:"15:00"},{date:[2026,8,15],opp:"Southport",v:"A",comp:"NLN",t:"15:00"},{date:[2026,8,18],opp:"Bedford",v:"A",comp:"NLN",t:"19:45"},{date:[2026,8,22],opp:"Hebburn",v:"H",comp:"NLN",t:"15:00"},{date:[2026,8,28],opp:"Oxford City",v:"A",comp:"NLN",t:"19:45"},{date:[2026,8,31],opp:"Merthyr",v:"H",comp:"NLN",t:"19:45"},{date:[2026,9,5],opp:"Morecambe",v:"A",comp:"NLN",t:"15:00"},{date:[2026,9,8],opp:"Brackley",v:"H",comp:"NLN",t:"19:45"},{date:[2026,9,12],opp:"Chester",v:"H",comp:"NLN",t:"15:00"},{date:[2026,9,26],opp:"South Shields",v:"A",comp:"NLN",t:"15:00"},{date:[2026,10,10],opp:"King's Lynn",v:"A",comp:"NLN",t:"15:00"},{date:[2026,10,17],opp:"Worksop",v:"H",comp:"NLN",t:"15:00"}];
-const SQ=[["Goalkeepers",[["Logan Stretch","GK",19,""],["Harry Evans","GK",21,""],["Kian Johnson","GK",23,""]]],
- ["Defenders",[["Sammy Robinson","D/WB (R)",24,"S. Robinson"],["Gui Siqueira","D/WB (R)",21,"G. Siqueira"],["George Cooper","D (C)",23,"G. Cooper"],["Kieran Burton","D (LC)",23,"K. Burton"],["Mason Barrett","D (C)",26,"","New signing"],["Finn Cousin-Dawson","D (RC), DM",24,"F. Cousin-Dawson"],["Luke Daley","D/WB (L)",23,"L. Daley"],["Josh Shaw","D/WB (L)",22,"J. Shaw"],["Liam Brockbank","D/WB (L)",25,"L. Brockbank"]]],
- ["Midfielders",[["Connor Kirby","DM, M (C)",27,"C. Kirby","Captain material"],["Kian Scales","DM, M/AM (C)",24,"K. Scales"],["Will Trueman","DM, M (C)",23,"W. Trueman"],["Ashton Mee","DM, M/AM (C)",20,"A. Mee"],["Harry Laing-Webster","M/AM (R)",16,"H. Laing-Webster","Youth"],["Josh Pescatore","M/AM (R)",19,""],["Lennon Peake","AM (RL)",null,"L. Peake","Loan"],["Dylan Mantle","M/AM (L)",19,""]]],
- ["Forwards",[["Sisa Tuntulwana","AM (RL), ST",22,"S. Tuntulwana"],["Lewis Jake","D (C), M (R), AM",16,"L. Jake","Youth","Joined from another academy"],["Leon Lee","ST (C)",16,"L. Lee","Youth"],["Tony Weston","AM (RC), ST",22,""],["Johnny Johnston","AM (RL), ST",22,"J. Johnston"],["Max Woltman","AM (RLC), ST",22,"M. Woltman"],["Owen Devonport","ST (C)",21,"O. Devonport"]]]];
-const TIN=[["Mason Barrett","Wealdstone · 26 Jul","£11.25K"],["Lennon Peake","Ebbsfleet · 17 Jul","Loan"],["Max Woltman","Southport · 29 Jun","Free"],["Finn Cousin-Dawson","Yeovil · 1 Jul","Free"],["Kian Scales","Scunthorpe · 1 Jul","Free"],["George Cooper","Mansfield · 1 Jul","Free"],["Luke Daley","Huddersfield · 1 Jul","Free"],["Tony Weston","Curzon · 13 Jul","£10K"],["Josh Shaw","Warrington · 13 Jul","Free"],["Liam Brockbank","AFC Fylde · 13 Jul","Free"],["Kian Johnson","Rossington Main · 13 Jul","Free"]];
-const TOUT=[["Tai Sodje","Walsall · 13 Jul","£20K"],["Luke Brennan","Scunthorpe · 16 Jun","£15K"],["Max Bardell","FC Halifax · 13 Jul","£10K"],["Joe Young","Morecambe · 8 Jun","Free"],["Kurt Willoughby","Ashton Utd · 22 Jun","Free"],["Ryan Viggars","Worksop · 13 Jul","Free"],["Paul Cooper","Macclesfield · 13 Jul","Free"],["Aaron O'Reilly","Alfreton · 13 Jul","Free"],["Noah Wadsworth","Guiseley · 13 Jul","Free"],["Deniche Hill","FC Halifax · 13 Jul","Free"]];
 
 /* hero */
 const L=M[M.length-1],usHome=L.home==="Buxton";
@@ -501,7 +415,7 @@ const clipM=m=>{
  const gl=m.goals.map(g=>'<li><span class="m">'+esc(g[0])+'</span><span'+(g[3]?'':' class="o"')+'><b>'+esc(g[1])+'</b>'+(g[2]?' · assist '+esc(g[2]):'')+(g[4]?' · '+esc(g[4]):'')+(g[3]?'':' ('+esc(us?m.away:m.home)+')')+'</span></li>').join("");
  const d=dt(m.date);
  return '<article class="clip"><div class="mast"><span>The Bucks Diary · FM27 Sport</span><span>'+DAYF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="kick">'+esc(m.comp)+' · '+esc(m.venue)+'</div><h3>'+esc(m.head)+'</h3><div class="sl"><span>'+esc(m.home)+' <b>'+m.hg+'</b></span><span><b>'+m.ag+'</b> '+esc(m.away)+'</span><span class="ht">Half-time '+esc(m.ht)+'</span></div><div class="by">By the Diary\'s Silverlands correspondent</div><div class="cg"><div class="cols">'+m.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="box"><section><h4>Goals</h4><ul class="goals">'+gl+'</ul></section><section><h4>Match stats</h4>'+sb+'</section><section><h4>Player marks<span class="kh"><span class="f">Fans</span><span>Press</span></span></h4><table class="mkt"><tbody>'+mk+'</tbody></table></section></div></div></article>'};
-const clipN=n=>{const d=dt(n.date);return '<article class="clip'+(n.squad?'':' brief')+'"><div class="mast"><span>The Bucks Diary · FM27 Sport</span><span>'+DAYF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="kick">'+esc(n.kick)+'</div><h3>'+esc(n.head)+'</h3><div class="by">By the Diary\'s Silverlands correspondent</div>'+(n.squad?'<div class="cg"><div class="cols">'+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="box"><section><h4>Match facts</h4><table class="mkt"><tbody>'+n.facts.map(f=>'<tr><td>'+esc(f[0])+'</td><td style="text-align:right">'+esc(f[1])+'</td></tr>').join("")+'</tbody></table></section><section><h4>Named squad</h4><p style="margin:4px 0 0;font-size:15px">'+n.squad.map(esc).join(', ')+'</p></section><section><h4>Probable line-up</h4><table class="mkt"><tbody>'+n.probable.map(f=>'<tr><td style="width:5.5em;font-weight:700">'+esc(f[0])+'</td><td>'+esc(f[1])+'</td></tr>').join("")+'</tbody></table><p style="margin:6px 0 0;font-size:13px;color:var(--soft)">The Diary&#39;s best guess. The manager doesn&#39;t name his team in advance.</p></section></div></div>':'<div class="cols">'+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>')+'</article>'};
+const clipN=n=>{const d=dt(n.date);return '<article class="clip'+(n.squad?'':' brief')+'"><div class="mast"><span>The Bucks Diary · FM27 Sport</span><span>'+DAYF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="kick">'+esc(n.kick)+'</div><h3>'+esc(n.head)+'</h3><div class="by">By the Diary\'s Silverlands correspondent</div>'+(n.squad?'<div class="cg"><div class="cols">'+(n.points?'<ol class="five">'+n.points.map(p=>'<li><b>'+esc(p[0])+'.</b> '+esc(p[1])+'</li>').join("")+'</ol>':'')+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="box"><section><h4>Match facts</h4><table class="mkt"><tbody>'+n.facts.map(f=>'<tr><td>'+esc(f[0])+'</td><td style="text-align:right">'+esc(f[1])+'</td></tr>').join("")+'</tbody></table></section><section><h4>Named squad</h4><p style="margin:4px 0 0;font-size:15px">'+n.squad.map(esc).join(', ')+'</p></section><section><h4>Probable line-up</h4><table class="mkt"><tbody>'+n.probable.map(f=>'<tr><td style="width:5.5em;font-weight:700">'+esc(f[0])+'</td><td>'+esc(f[1])+'</td></tr>').join("")+'</tbody></table><p style="margin:6px 0 0;font-size:13px;color:var(--soft)">The Diary&#39;s best guess. The manager doesn&#39;t name his team in advance.</p></section></div></div>':'<div class="cols">'+n.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>')+'</article>'};
 const feed=[...M.map(m=>({d:+dt(m.date),k:0,h:clipM(m)})),...NEWS.map(n=>({d:+dt(n.date),k:1,h:clipN(n)}))].sort((a,b)=>b.d-a.d||a.k-b.k);
 document.getElementById("reps").innerHTML=feed.map(x=>x.h).join("");
 

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buxton Team Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a national sports site's team page, for one non-league club's FM save
+   IDEA the familiar team hub: fixtures strip, lead story, story grid, table with form
+   PICTURE generated story panels in club colours carrying the score or the number that matters
+   COLOUR white page, ink #111, Bucks royal #1747b8 bar and accents, result greens and reds
+   TYPE Source Sans 3 bold headlines + Big Shoulders for scores
+   LAYOUT laptop: fixtures strip, lead story beside four headlines, grid, table and leaders; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d111c);--ink:light-dark(#111111,#eef1f8);--mut:light-dark(#545454,#a7b0c4);--line:light-dark(#dcdcdc,#262e42);--soft:light-dark(#f4f5f7,#161c2c);--blue:#1747b8;--acc:light-dark(#1747b8,#8fb0ff);--w:#1e8a44;--d:#6b6b6b;--l:#c8262e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.fmb{background:#ffd84a;color:#111;text-align:center;font-weight:600;font-size:14px;padding:6px 16px}
+.bar{background:var(--blue);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font:900 28px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;color:#fff;letter-spacing:.01em}
+.brand span{background:#fff;color:var(--blue);padding:0 6px;margin-right:6px}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.bar nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:4px;font-size:15px}
+.bar nav a:hover,.bar nav a:focus-visible{background:#ffffff26;outline:none}
+.sub{background:#0b1530;color:#fff}
+.sub .wrap{display:flex;gap:18px;min-height:40px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
+.sub a{text-decoration:none;color:#d9e3ff}.sub a.on{color:#fff;box-shadow:inset 0 -3px #ffd84a;padding:9px 0}
+</style>
+<div class="fmb">A Football Manager 27 save game. Not real news, and not connected to Buxton FC.</div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="team.html"><span>BUCKS</span>SPORT</a>
+  <nav aria-label="Site"><a href="index.html">The Diary</a><a href="index.html#reports">Reports</a><a href="index.html#squad">Squad</a></nav>
+</div></header>
+<nav class="sub" aria-label="Team"><div class="wrap"><a class="on" href="#top">Buxton</a><a href="#fixtures">Scores &amp; Fixtures</a><a href="#stories">Latest</a><a href="#table">Table</a><a href="#leaders">Top scorers</a></div></nav>
+
+<style>
+.th{padding:28px 0 8px}
+.th .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rnd{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:900 30px "Big Shoulders Display",Impact,sans-serif;flex:none;border:3px solid #ffd84a}
+.th h1{font:700 clamp(34px,5vw,48px)/1.05 "Source Sans 3",sans-serif;margin:0;letter-spacing:-.01em}
+.th p{margin:2px 0 0;color:var(--mut)}
+.pos{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.pos div{border:1px solid var(--line);padding:8px 14px;min-width:6em}
+.pos{margin-left:auto}
+@media(max-width:600px){.pos{margin-left:0}.sub .wrap{flex-wrap:nowrap;overflow-x:auto}.sub a{flex:none}}
+.pos b{display:block;font:800 26px/1 "Big Shoulders Display",Impact,sans-serif}
+.pos span{font-size:13px;color:var(--mut)}
+</style>
+<section class="th" id="top"><div class="wrap">
+  <div class="rnd" aria-hidden="true">B</div>
+  <div><h1>Buxton</h1><p>Enterprise National League North · Manager: Mathew Doughty</p></div>
+  <div class="pos" id="pos"></div>
+</div></section>
+
+<style>
+.fx{padding:18px 0 8px}
+.hd{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.hd h2{font:700 24px/1.1 "Source Sans 3",sans-serif;margin:0}
+.hd .nav{margin-left:auto;display:flex;gap:6px}
+.hd button{width:44px;height:44px;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer}
+.hd button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.card{flex:0 0 280px;scroll-snap-align:start;border-left:4px solid var(--line);background:var(--soft);padding:10px 12px}
+.card.res{border-left-color:var(--acc)}
+.card .cp{font-size:13px;color:var(--mut);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:700;font-size:17px;padding:3px 0}
+.card .sc{font:800 22px/1 "Big Shoulders Display",Impact,sans-serif;min-width:1.4em;text-align:center}
+.card .tm{font:800 18px/1 "Big Shoulders Display",Impact,sans-serif;text-align:center}
+.card .ft{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mut)}
+.chip{font-weight:700;color:#fff;padding:0 7px;border-radius:2px}
+.chip.W{background:var(--w)}.chip.D{background:var(--d)}.chip.L{background:var(--l)}
+</style>
+<section class="fx" id="fixtures"><div class="wrap">
+  <div class="hd"><h2>Scores &amp; Fixtures</h2><div class="nav"><button id="pv" aria-label="Earlier">‹</button><button id="nx" aria-label="Later">›</button></div></div>
+  <div class="strip" id="strip"></div>
+</div></section>
+
+<style>
+.st{padding:26px 0}
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.story{display:block;text-decoration:none;color:inherit}
+.story:hover h3,.story:focus-visible h3{text-decoration:underline}
+.story:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--blue)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.story h3{font:700 19px/1.25 "Source Sans 3",sans-serif;margin:10px 0 6px}
+.lead>.story h3{font-size:clamp(24px,3vw,32px);line-height:1.12}
+.lead>.story p{margin:0 0 8px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}.meta b{color:var(--w);font-weight:600}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.grid .story h3{font-size:17px}
+@media(max-width:900px){.lead{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.side,.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="st" id="stories"><div class="wrap">
+  <div class="hd"><h2>Latest</h2></div>
+  <div class="lead"><div id="lead"></div><div class="side" id="side"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tb{padding:10px 0 40px}
+.cols2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;font-size:13px;color:var(--mut);text-align:right;padding:8px 6px;border-bottom:2px solid var(--ink)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.pts{font-weight:700;font-size:17px}
+tr.us td{background:var(--soft);font-weight:700}
+tr.cut td{border-bottom:2px solid var(--ink)}
+.frm{display:flex;gap:3px;justify-content:flex-end}
+.frm i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.lb{border:1px solid var(--line)}
+.lb h3{margin:0;padding:12px 14px;font-size:17px;border-bottom:1px solid var(--line)}
+.lb ol{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.lb li b{font:800 22px/1 "Big Shoulders Display",Impact,sans-serif}
+.lb li span:first-child{color:var(--mut);font-weight:700}
+.lb .empty{padding:12px 14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+@media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.hm{display:none}}
+</style>
+<section class="tb"><div class="wrap cols2">
+  <div id="table"><div class="hd"><h2>Enterprise National League North table</h2></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th class="hm">W</th><th class="hm">D</th><th class="hm">L</th><th class="hm">F</th><th class="hm">A</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="note" id="tnote"></p></div>
+  <div id="leaders"><div class="hd"><h2>League leaders</h2></div>
+    <div class="lb"><h3>Goals</h3><ol id="lg"></ol></div>
+    <div class="lb" style="margin-top:14px"><h3>Assists</h3><ol id="la"></ol></div>
+    <p class="note">League games only. Friendlies are in the Diary.</p></div>
+</div></section>
+
+<style>
+.foot{background:#0b1530;color:#bfcbe8;font-size:14px;padding:24px 0}
+.foot b{color:#fff}
+</style>
+<footer class="foot"><div class="wrap"><b>Bucks Sport</b> is part of Doughty's Bucks Diary, a Football Manager 27 career save. Stories are written from the game's screens. Not affiliated with Buxton FC, the National League or any broadcaster.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAY=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const dt=a=>new Date(a[0],a[1]-1,a[2]);
+const ab=t=>t.split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
+const res=m=>{const us=m.home==="Buxton",a=us?m.hg:m.ag,b=us?m.ag:m.hg;return a>b?"W":a===b?"D":"L"};
+const latest=Math.max(...M.map(m=>+dt(m.date)),...NEWS.filter(n=>!n.squad).map(n=>+dt(n.date)));
+const ago=a=>{const days=Math.round((latest-dt(a))/864e5);return days<=0?"Today":days===1?"1 day ago":days<14?days+" days ago":Math.round(days/7)+" weeks ago"};
+const league=M.filter(m=>m.comp!=="Friendly");
+
+/* header position */
+const ti=TABLE.findIndex(t=>t[0]==="Buxton"),us=TABLE[ti];
+document.getElementById("pos").innerHTML='<div><b>'+(ti+1)+'</b><span>League position</span></div><div><b>'+us[7]+'</b><span>Points</span></div><div><b>'+league.map(res).join("")+'</b><span>League form</span></div>';
+
+/* fixtures strip */
+const cards=[...M.map(m=>({d:dt(m.date),m})),...FIX.filter(f=>!M.some(m=>+dt(m.date)===+dt(f.date))).map(f=>({d:dt(f.date),f}))].sort((a,b)=>a.d-b.d);
+const strip=document.getElementById("strip");
+strip.innerHTML=cards.map(c=>{const d=c.d;
+ if(c.m){const m=c.m,r=res(m);return '<div class="card res"><div class="cp">'+esc(m.comp==="Friendly"?"Friendly":"National League North")+'</div><div class="row"><span>'+esc(m.home)+'</span><span class="sc">'+m.hg+'</span></div><div class="row"><span>'+esc(m.away)+'</span><span class="sc">'+m.ag+'</span></div><div class="ft"><span>FT · '+d.getDate()+' '+MON[d.getMonth()]+'</span><span class="chip '+r+'">'+r+'</span></div></div>'}
+ const f=c.f,h=f.v==="H";return '<div class="card"><div class="cp">'+(f.comp==="NLN"?"National League North":"Friendly")+'</div><div class="row"><span>'+esc(h?"Buxton":f.opp)+'</span><span></span></div><div class="row"><span>'+esc(h?f.opp:"Buxton")+'</span><span class="tm">'+esc(f.t)+'</span></div><div class="ft"><span>'+DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+'</span><span>'+(h?"Home":"Away")+'</span></div></div>'}).join("");
+const firstUp=cards.findIndex(c=>!c.m);
+setTimeout(()=>{const el=strip.children[Math.max(0,firstUp-2)];if(el)strip.scrollLeft=el.offsetLeft-strip.offsetLeft},150);
+const step=dir=>strip.scrollBy({left:dir*Math.max(290,strip.clientWidth*.8),behavior:"smooth"});
+document.getElementById("pv").addEventListener("click",()=>step(-1));
+document.getElementById("nx").addEventListener("click",()=>step(1));
+
+/* stories */
+const pal=["#1747b8","#0b1530","#c8262e","#1e8a44","#5a2ca0","#0d6e7a"];
+const pic=(big,small,i,id)=>{const c=pal[i%pal.length];return '<div class="pic"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="#0b1530"/></linearGradient><pattern id="p'+id+'" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="7" height="14" fill="#ffffff" opacity=".05"/></pattern></defs><rect width="320" height="180" fill="url(#g'+id+')"/><rect width="320" height="180" fill="url(#p'+id+')"/><circle cx="270" cy="160" r="90" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="14"/><text x="22" y="118" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="'+Math.min(78,Math.floor(470/Math.max(3,big.length)))+'" fill="#ffffff">'+esc(big)+'</text><text x="24" y="150" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="15" fill="#ffd84a">'+esc(small)+'</text></svg></div>'};
+const items=[...M.map(m=>({d:dt(m.date),k:0,head:m.head,sum:m.body[0],tag:m.comp==="Friendly"?"Friendly":"National League North",big:m.hg+"–"+m.ag,small:(m.home==="Buxton"?m.away:m.home).toUpperCase()})),
+ ...NEWS.map(n=>({d:dt(n.date),k:n.squad?1:2,head:n.head,sum:(n.points?n.points[0][1]:n.body[0]),tag:n.kick.split(" · ")[0],big:n.points?"5 THINGS":n.squad?"PREVIEW":/record/i.test(n.kick)?"16":"NEWS",small:n.kick.split(" · ")[0].toUpperCase()}))].sort((a,b)=>b.d-a.d||a.k-b.k);
+const card=(s,i,lead)=>'<a class="story" href="index.html#reports">'+pic(s.big,s.small,i,i)+'<h3>'+esc(s.head)+'</h3>'+(lead?'<p>'+esc(s.sum)+'</p>':'')+'<div class="meta"><b>'+esc(s.tag)+'</b> · '+ago([s.d.getFullYear(),s.d.getMonth()+1,s.d.getDate()])+'</div></a>';
+document.getElementById("lead").innerHTML=card(items[0],0,1);
+document.getElementById("side").innerHTML=items.slice(1,5).map((s,i)=>card(s,i+1)).join("");
+document.getElementById("grid").innerHTML=items.slice(5,13).map((s,i)=>card(s,i+5)).join("");
+
+/* table */
+const formOf=t=>{if(t[0]==="Buxton")return league.map(res);const o=[];if(t[1]===t[2])for(let i=0;i<t[1];i++)o.push("W");else if(t[1]===t[3])for(let i=0;i<t[1];i++)o.push("D");else if(t[1]===t[4])for(let i=0;i<t[1];i++)o.push("L");return o};
+const col={W:"var(--w)",D:"var(--d)",L:"var(--l)"};
+document.getElementById("tbody").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]==="Buxton"?'us ':'')+(i===6||i===19?'cut':'')+'"><td>'+(i+1)+'</td><td>'+esc(t[0])+'</td><td>'+t[1]+'</td>'+t.slice(2,7).map(v=>'<td class="hm">'+v+'</td>').join("")+'<td>'+(t[5]-t[6]>0?'+':'')+(t[5]-t[6])+'</td><td class="pts">'+t[7]+'</td><td><span class="frm">'+formOf(t).slice(-5).map(r=>'<i style="background:'+col[r]+'">'+r+'</i>').join("")+'</span></td></tr>').join("");
+document.getElementById("tnote").textContent="Table "+TABLE_AFTER+". Lines mark the play-off places (top seven) and relegation (bottom four).";
+
+/* leaders, league only */
+const G={},A={};league.forEach(m=>m.goals.forEach(g=>{if(!g[3])return;G[g[1]]=(G[g[1]]||0)+1;if(g[2])A[g[2]]=(A[g[2]]||0)+1}));
+const lst=(o,id)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);document.getElementById(id).innerHTML=e.length?e.map((x,i)=>'<li><span>'+(i+1)+'</span><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></li>').join(""):'<li class="empty">None yet</li>'};
+lst(G,"lg");lst(A,"la");
+}
+</script>
+</body>
+</html>
