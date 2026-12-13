@@ -142,7 +142,7 @@ tr.cut td{border-bottom:2px solid var(--ink)}
   <div id="leaders"><div class="hd"><h2>League leaders</h2></div>
     <div class="lb"><h3>Goals</h3><ol id="lg"></ol></div>
     <div class="lb" style="margin-top:14px"><h3>Assists</h3><ol id="la"></ol></div>
-    <p class="note">League games only. Friendlies are in the Diary.</p></div>
+    <p class="note">From the four league games in August with full reports. Leon Lee has nine league goals for the season.</p></div>
 </div></section>
 
 <style>
@@ -160,19 +160,19 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const dt=a=>new Date(a[0],a[1]-1,a[2]);
 const ab=t=>t.split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
 const res=m=>{const us=m.home==="Buxton",a=us?m.hg:m.ag,b=us?m.ag:m.hg;return a>b?"W":a===b?"D":"L"};
-const latest=Math.max(...M.map(m=>+dt(m.date)),...NEWS.filter(n=>!n.squad).map(n=>+dt(n.date)));
+const latest=Math.max(...ALL.map(m=>+dt(m.date)),...NEWS.filter(n=>!n.squad).map(n=>+dt(n.date)));
 const ago=a=>{const days=Math.round((latest-dt(a))/864e5);return days<=0?"Today":days===1?"1 day ago":days<14?days+" days ago":Math.round(days/7)+" weeks ago"};
-const league=M.filter(m=>m.comp!=="Friendly");
+const league=ALL.filter(m=>m.comp==="Enterprise North"),repL=M.filter(m=>m.comp!=="Friendly");
 
 /* header position */
 const ti=TABLE.findIndex(t=>t[0]==="Buxton"),us=TABLE[ti];
-document.getElementById("pos").innerHTML='<div><b>'+(ti+1)+'</b><span>League position</span></div><div><b>'+us[7]+'</b><span>Points</span></div><div><b>'+league.map(res).join("")+'</b><span>League form</span></div>';
+document.getElementById("pos").innerHTML='<div><b>'+(ti+1)+'</b><span>League position</span></div><div><b>'+us[7]+'</b><span>Points</span></div><div><b>'+league.slice(-5).map(res).join("")+'</b><span>League form, last five</span></div>';
 
 /* fixtures strip */
-const cards=[...M.map(m=>({d:dt(m.date),m})),...FIX.filter(f=>!M.some(m=>+dt(m.date)===+dt(f.date))).map(f=>({d:dt(f.date),f}))].sort((a,b)=>a.d-b.d);
+const cards=[...ALL.map(m=>({d:dt(m.date),m})),...FIX.filter(f=>!ALL.some(m=>+dt(m.date)===+dt(f.date))).map(f=>({d:dt(f.date),f}))].sort((a,b)=>a.d-b.d);
 const strip=document.getElementById("strip");
 strip.innerHTML=cards.map(c=>{const d=c.d;
- if(c.m){const m=c.m,r=res(m);return '<div class="card res"><div class="cp">'+esc(m.comp==="Friendly"?"Friendly":"National League North")+'</div><div class="row"><span>'+esc(m.home)+'</span><span class="sc">'+m.hg+'</span></div><div class="row"><span>'+esc(m.away)+'</span><span class="sc">'+m.ag+'</span></div><div class="ft"><span>FT · '+d.getDate()+' '+MON[d.getMonth()]+'</span><span class="chip '+r+'">'+r+'</span></div></div>'}
+ if(c.m){const m=c.m,r=res(m);return '<div class="card res"><div class="cp">'+esc(m.comp==="Friendly"?"Friendly":m.comp==="Enterprise North"?"National League North":m.comp)+'</div><div class="row"><span>'+esc(m.home)+'</span><span class="sc">'+m.hg+'</span></div><div class="row"><span>'+esc(m.away)+'</span><span class="sc">'+m.ag+'</span></div><div class="ft"><span>FT · '+d.getDate()+' '+MON[d.getMonth()]+'</span><span class="chip '+r+'">'+r+'</span></div></div>'}
  const f=c.f,h=f.v==="H";return '<div class="card"><div class="cp">'+(f.comp==="NLN"?"National League North":"Friendly")+'</div><div class="row"><span>'+esc(h?"Buxton":f.opp)+'</span><span></span></div><div class="row"><span>'+esc(h?f.opp:"Buxton")+'</span><span class="tm">'+esc(f.t)+'</span></div><div class="ft"><span>'+DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+'</span><span>'+(h?"Home":"Away")+'</span></div></div>'}).join("");
 const firstUp=cards.findIndex(c=>!c.m);
 setTimeout(()=>{const el=strip.children[Math.max(0,firstUp-2)];if(el)strip.scrollLeft=el.offsetLeft-strip.offsetLeft},150);
@@ -197,7 +197,7 @@ document.getElementById("tbody").innerHTML=TABLE.map((t,i)=>'<tr class="'+(t[0]=
 document.getElementById("tnote").textContent="Table "+TABLE_AFTER+". Lines mark the play-off places (top seven) and relegation (bottom four).";
 
 /* leaders, league only */
-const G={},A={};league.forEach(m=>m.goals.forEach(g=>{if(!g[3])return;G[g[1]]=(G[g[1]]||0)+1;if(g[2])A[g[2]]=(A[g[2]]||0)+1}));
+const G={},A={};repL.forEach(m=>m.goals.forEach(g=>{if(!g[3])return;G[g[1]]=(G[g[1]]||0)+1;if(g[2])A[g[2]]=(A[g[2]]||0)+1}));
 const lst=(o,id)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);document.getElementById(id).innerHTML=e.length?e.map((x,i)=>'<li><span>'+(i+1)+'</span><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></li>').join(""):'<li class="empty">None yet</li>'};
 lst(G,"lg");lst(A,"la");
 }

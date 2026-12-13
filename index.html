@@ -245,7 +245,7 @@ h3{font-size:26px}
     <div class="lead"><h3>Assists</h3><div id="la"></div></div>
     <div class="lead"><h3>Average rating</h3><div id="lrt"></div></div>
   </div>
-  <p class="note">Pre-season friendlies only. Trialists who have since left (Amari Miller, Sincere Hall) are shown in grey.</p>
+  <p class="note">From the matches with full reports in the Diary: pre-season and the first four league games. Leon Lee has nine league goals for the season. Trialists who have since left (Amari Miller, Sincere Hall) are shown in grey.</p>
 </div></section>
 
 <style>
@@ -270,7 +270,7 @@ h3{font-size:26px}
 <section class="band" id="fixtures"><div class="wrap">
   <h2>Fixtures and results</h2>
   <div class="fx">
-    <div><h3>Pre-season</h3><ul class="fl" id="fpre"></ul></div>
+    <div><h3>Cup ties</h3><ul class="fl" id="fcup"></ul><h3 style="margin-top:28px">Pre-season</h3><ul class="fl" id="fpre"></ul></div>
     <div><h3>Enterprise National League North</h3><ul class="fl" id="flg"></ul></div>
   </div>
   <h3 style="margin-top:34px">League table</h3>
@@ -381,23 +381,25 @@ const verdict=r=>r>=8.5?"Unplayable":r>=7.5?"Excellent":r>=7?"Solid":r>=6.6?"Ste
 
 
 /* hero */
-const L=M[M.length-1],usHome=L.home==="Buxton";
+const LA=ALL[ALL.length-1],L=LA.m||{...LA,venue:LA.home==="Buxton"?"The Tarmac Silverlands":"Away",ht:"",pom:null},usHome=L.home==="Buxton";
 const w=(usHome?L.hg>L.ag:L.ag>L.hg),d=L.hg===L.ag;
+const RU=NEWS.find(n=>!n.squad&&+dt(n.date)>=+dt(L.date));
+if(!LA.m){L.head=RU?RU.head:"Full report to follow";L.body=RU?RU.body:[""];}
 document.getElementById("hk").textContent=(w?"Win":d?"Draw":"Defeat")+" · "+L.comp+" · "+fmt(L.date);
 document.getElementById("hh").textContent=L.head;
 document.getElementById("hp").textContent=L.body[0];
 document.getElementById("bc").textContent=L.comp+" · "+L.venue;
-document.getElementById("bd").textContent="HT "+L.ht;
+document.getElementById("bd").textContent=L.ht?"HT "+L.ht:"Full time";
 document.getElementById("bh").textContent=L.home;document.getElementById("ba").textContent=L.away;
 document.getElementById("bs").textContent=L.hg+"–"+L.ag;
-document.getElementById("bp").textContent=L.pom[0];
-document.getElementById("bv").textContent="Fans "+fan(L.pom[1],L.pom[0],L.date)+" · Press "+prs(L.pom[1],L.pom[0],L.date);
+if(L.pom){document.getElementById("bp").textContent=L.pom[0];
+document.getElementById("bv").textContent="Fans "+fan(L.pom[1],L.pom[0],L.date)+" · Press "+prs(L.pom[1],L.pom[0],L.date);}
+else document.getElementById("bp").parentNode.parentNode.innerHTML='<span>No full report filed for this one</span>';
 
 /* season strip */
-let W=0,D=0,Ls=0,F=0,A=0;
-M.forEach(m=>{const us=m.home==="Buxton",f=us?m.hg:m.ag,a=us?m.ag:m.hg;F+=f;A+=a;f>a?W++:f===a?D++:Ls++});
+const UT=TABLE.find(t=>t[0]==="Buxton"),UP=TABLE.indexOf(UT)+1;
 const nx=FIX.find(f=>dt(f.date)>dt(L.date));
-document.getElementById("strip").innerHTML=[[M.length,"Played"],[W+"-"+D+"-"+Ls,"Won, drawn, lost"],[F,"Scored"],[A,"Conceded"],[nx?esc(nx.opp)+" ("+nx.v+")":"–","Next: "+(nx?fmt(nx.date):"")]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+document.getElementById("strip").innerHTML=[[ord(UP),"League position"],[UT[7],"Points from "+UT[1]+" games"],[UT[2]+"-"+UT[3]+"-"+UT[4],"Won, drawn, lost"],[UT[5]+"-"+UT[6],"Scored, conceded"],[nx?esc(nx.opp)+" ("+nx.v+")":"–","Next: "+(nx?fmt(nx.date):"")]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
 
 /* reports */
 const clipM=m=>{
@@ -433,13 +435,16 @@ const AV={};Object.entries(R).forEach(([n,a])=>AV[n]=a.reduce((s,v)=>s+v,0)/a.le
 document.getElementById("lrt").innerHTML=lrows(AV,"g",1);
 
 /* fixtures */
-const resFor=f=>M.find(m=>+dt(m.date)===+dt(f.date));
+const resFor=f=>ALL.find(m=>+dt(m.date)===+dt(f.date));
 const pre=[...M.filter(m=>m.comp==="Friendly").map(m=>({date:m.date,opp:m.home==="Buxton"?m.away:m.home,v:m.home==="Buxton"?"H":"A",comp:"FR",m})),...FIX.filter(f=>f.comp==="FR")];
 const li=f=>{const m=f.m||resFor(f);let tg='<span class="tag'+(f.comp==="NLN"?' lg':'')+'">'+esc(f.t||"")+'</span>';
  if(m){const us=m.home==="Buxton",a=us?m.hg:m.ag,b=us?m.ag:m.hg;tg='<span class="tag '+(a>b?'w':a===b?'dr':'ls')+'">'+(a>b?'W':a===b?'D':'L')+' '+a+'-'+b+'</span>'}
- const d=dt(f.date);return '<li><span class="d">'+d.getDate()+' '+MON[d.getMonth()]+'<small>'+DAYS[d.getDay()]+'</small></span><span class="c">'+esc(f.opp)+'<small>'+(f.v==="H"?'Home, The Tarmac Silverlands':'Away')+(f.comp==="NLN"&&PRED.indexOf(f.opp)>=0?' · tipped '+ord(PRED.indexOf(f.opp)+1):'')+'</small></span>'+tg+'</li>'};
+ const d=dt(f.date);return '<li><span class="d">'+d.getDate()+' '+MON[d.getMonth()]+'<small>'+DAYS[d.getDay()]+'</small></span><span class="c">'+esc(f.opp)+'<small>'+(f.v==="H"?'Home, The Tarmac Silverlands':'Away')+(f.comp==="CUP"?' · '+esc(f.m.comp)+', '+esc(f.rnd.toLowerCase()):'')+(f.comp==="NLN"&&!f.m&&TABLE.findIndex(t=>t[0]===f.opp)>=0?' · '+ord(TABLE.findIndex(t=>t[0]===f.opp)+1)+' in the table':'')+'</small></span>'+tg+'</li>'};
 document.getElementById("fpre").innerHTML=pre.map(li).join("");
-document.getElementById("flg").innerHTML=FIX.filter(f=>f.comp==="NLN").map(li).join("");
+const asFx=(m,c)=>({date:m.date,opp:m.home==="Buxton"?m.away:m.home,v:m.home==="Buxton"?"H":"A",comp:c,m,rnd:m.rnd});
+const lastD=+dt(ALL[ALL.length-1].date);
+document.getElementById("flg").innerHTML=[...ALL.filter(m=>m.comp==="Enterprise North").map(m=>asFx(m,"NLN")),...FIX.filter(f=>f.comp==="NLN"&&+dt(f.date)>lastD)].map(li).join("");
+document.getElementById("fcup").innerHTML=ALL.filter(m=>/^FA /.test(m.comp)).map(m=>asFx(m,"CUP")).map(li).join("");
 
 document.getElementById("pred").innerHTML=PRED.map((t,i)=>'<li class="'+(t==="Buxton"?'us ':'')+(i<5?'pz':i>19?'rz':'')+'">'+esc(t)+'</li>').join("");
 document.getElementById("tafter").textContent="Enterprise National League North, "+TABLE_AFTER+". Green: play-off places. Red: relegation.";
