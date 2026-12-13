@@ -117,7 +117,19 @@ const M=[
   st:[["Possession",66,34,"%"],["Shots",11,13],["On target",6,9],["Clear-cut chances",3,2],["Corners",3,5],["Fouls",10,12]],
   pom:["S. Tuntulwana",8.1],
   r:{"S. Tuntulwana":8.1,"A. Mee":8.0,"C. Allen":7.4,"S. Robinson":7.2,"G. Cooper":6.9,"M. Barrett":6.7,"W. Trueman":6.7,"H. Laing-Webster":6.7,"D. Iddrisa":6.7,"L. Stretch":6.6,"K. Burton":6.6,"L. Brockbank":6.5},
-  subnote:"Cruz Allen sent off 36'. Booked: Iddrisa 39', Robinson 51'."}
+  subnote:"Cruz Allen sent off 36'. Booked: Iddrisa 39', Robinson 51'."},
+ {date:[2026,12,28],comp:"Enterprise North",home:"Buxton",away:"Radcliffe",hg:3,ag:0,venue:"The Tarmac Silverlands",ht:"0-0",
+  head:"Cooper leads from the back as Lee returns to seal fourth straight win",
+  body:["Buxton made it four league wins in a row on a freezing Monday night at the Silverlands, beating Radcliffe 3-0 in the hail in front of 825. All three goals came after the break, once the Bucks had weathered an awkward opening.",
+   "With Lennon Peake out for six weeks and Cruz Allen suspended, 16-year-old academy winger Onur Güneş Çizmeciler started on the left. Radcliffe had more of the ball early on, and Connor Kirby was booked after 17 minutes and taken off soon after. But Buxton grew into the game and kept a clean sheet without much trouble.",
+   "Sisa Tuntulwana broke the deadlock five minutes after half-time with a drive that stayed low all the way in. Nine minutes later George Cooper powered home a header from Sammy Robinson's cross. Leon Lee, back from his thigh injury and on as a substitute, finished it with three minutes left, volleying in from inside the six-yard box after Çizmeciler's cross.",
+   "Cooper was named player of the match for his goal and a dominant display at the back. Çizmeciler earned plenty of praise for his debut. The win lifts Buxton to ninth, one point off the play-off places, with Darlington next on Saturday."],
+  goals:[["50'","S. Tuntulwana","",1,"low drive"],["59'","G. Cooper","Robinson",1,"header"],["87'","L. Lee","Çizmeciler",1,"volley"]],
+  st:[["Possession",40,60,"%"],["Shots",9,9],["On target",5,3],["Clear-cut chances",1,0],["Corners",10,1],["Fouls",13,10]],
+  pom:["G. Cooper",8.1],
+  r:{"G. Cooper":8.1,"O. Çizmeciler":7.7,"L. Lee":7.5,"L. Stretch":7.2,"K. Burton":7.1,"L. Brockbank":7.0,"D. Iddrisa":7.0,"S. Tuntulwana":6.9,"M. Barrett":6.9,"S. Robinson":6.7,"F. Cousin-Dawson":6.7,"K. Scales":6.7,"L. Daley":6.7,"C. Kirby":6.6,"A. Mee":6.4,"H. Laing-Webster":6.3},
+  xi:["L. Stretch","S. Robinson","G. Cooper","K. Burton","L. Brockbank","D. Iddrisa","C. Kirby","H. Laing-Webster","A. Mee","O. Çizmeciler","S. Tuntulwana"],
+  subs:[["24'","C. Kirby","K. Scales"],["52'","S. Tuntulwana","L. Lee"],["74'","S. Robinson","M. Barrett"],["74'","D. Iddrisa","F. Cousin-Dawson"],["76'","A. Mee","L. Daley"]]}
 ];
 /* TABLE rows: team, P, W, D, L, F, A, Pts, GD */
 const TABLE=[["Chester",23,14,6,3,33,15,48,18],["Spalding",23,13,7,3,null,null,46,12],["Hednesford",23,13,5,5,null,null,44,19],["Morecambe",23,11,5,7,28,20,38,8],["South Shields",22,11,4,7,28,21,37,7],["Southport",23,11,4,8,34,29,37,5],["Oxford City",23,10,7,6,null,null,37,3],["Harborough",23,8,12,3,24,21,36,3],["Darlington",23,10,5,8,31,26,35,5],["Macclesfield",23,10,4,9,null,null,34,4],["Buxton",23,8,10,5,25,21,34,4],["Spennymoor",23,8,9,6,36,32,33,4],["Brackley",23,8,8,7,26,27,32,-1],["Hebburn",22,9,4,9,26,28,31,-2],["Marine",23,7,9,7,28,25,30,3],["Radcliffe",23,7,7,9,null,null,28,1],["King\'s Lynn",23,6,9,8,26,30,27,-4],["Hereford",23,5,9,9,21,28,24,-7],["Merthyr",23,5,9,9,19,29,24,-10],["Scarborough Athletic",23,6,5,12,null,null,23,-6],["Chorley",23,4,9,10,24,32,21,-8],["Worksop",23,4,5,14,null,null,17,-16],["Bedford",23,3,7,13,16,37,16,-21],["AFC Telford",23,3,3,17,24,45,12,-21]];
